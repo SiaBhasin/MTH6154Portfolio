@@ -17,7 +17,7 @@ This means the balance grows faster over time because previously earned interest
 
 The accumulated value of an investment can be calculated using:
 
-$$A = P\left(1+\frac{r}{m}\right)^{mt}$$
+$$A=P(1+\frac{r}{m})^{mt}$$
 
 where $P$ is the principal, $r$ is the annual interest rate, $m$ is the number of compounding periods per year, and $t$ is the time in years.
 
@@ -32,20 +32,55 @@ A nominal interest rate is the annual rate advertised by a bank or lender. Howev
 
 The effective annual interest rate is calculated using:
 
-$$r_{\text{eff}} = \left(1+\frac{r}{m}\right)^m - 1$$
+$$r_{eff}=(1+\frac{r}{m})^m-1$$
 
 where $r$ is the nominal interest rate and $m$ is the number of compounding periods per year.
 
 For continuous compounding:
 
-$$r_{\text{eff}} = e^{r}-1$$
+$$r_{eff}=e^r-1$$
 
 Equivalent interest rates are rates quoted using different compounding frequencies that produce the same effective annual return.
 Two nominal rates r1 and r2, with compounding frequencies {m_1} and {m_2}, are equivalent when:
 
-$$\left(1+\frac{r_1}{m_1}\right)^{m_1} = \left(1+\frac{r_2}{m_2}\right)^{m_2}$$
+$$(1+\frac{r_1}{m_1})^{m_1}=(1+\frac{r_2}{m_2})^{m_2}$$
 
 ### 1.3 Variable interest rates and the yield curve 
+
+So far, we have assumed that interest rates remain constant throughout an investment period. However, in reality, interest rates can increase or decrease over time due to changes in inflation, monetary policy and economic conditions.
+
+A variable interest rate is an interest rate that changes over time.
+
+The instantaneous interest rate, denoted by \(r(t)\), is the continuously compounded interest rate at a particular moment in time, \(t\).
+
+The rate at which an investment grows depends on both its current value, \(P(t)\) and the instantaneous interest rate, \(r(t)\). This relationship can be expressed using the differential equation: 
+
+$$P'(t)=P(t)r(t)$$
+
+The accumulated value formula allows us to calculate the future value of an investment when the interest rate changes over time and interest is compounded continuously.
+$$P(t)=P(0)e^{\int_0^t r(u)du}$$
+The variable \(u\) is simply a dummy variable of integration. It allows us to distinguish between the time being integrated over and the final time \(t\). The integral represents the accumulated continuously compounded interest rate over the entire investment period. Graphically, it represents the area under the instantaneous interest rate curve.
+
+In the special case that the interest rate is constant, \[r(t)=r\], r does not change with time. Substituting this into the accumulated value formula gives the standard continuous compounding formula introduced in Section 1.1. 
+
+With interest rates changing over time, it can be useful to calculate a single average interest rate for the entire investment period. In this model, the yield curve describes the average continuously compounded instantaneous interest rate from the present to each possible investment maturity, denoted by \(\bar r(t)\). It is calculated by integrating the instantaneous interest rate and dividing by the length of the investment period:
+
+$$\bar{r}(t)=\frac{1}{t}\int_0^t r(u)du$$ 
+
+The yield is the constant continuously compounded interest rate that would produce exactly the same final investment value as the variable interest rate.
+
+Using the yield curve, the accumulated value can also be expressed as:
+
+$$P(t)=P(0)e^{\bar{r}(t)t}$$
+
+Effective annual interest rate
+The effective annual interest rate measures the equivalent percentage return earned per year after accounting for compounding.
+
+For an investment period of \(T\) years: 
+
+$$r_{eff}(T)=e^{\bar{r}(T)}-1$$
+
+Unlike the case of a constant interest rate, the effective annual rate depends on the length of the investment period.
 
 ### 1.4 Inflation and real interest rates 
 

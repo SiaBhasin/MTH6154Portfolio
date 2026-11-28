@@ -58,7 +58,9 @@ The rate at which an investment grows depends on both its current value, \(P(t)\
 $$P'(t)=P(t)r(t)$$
 
 The accumulated value formula allows us to calculate the future value of an investment when the interest rate changes over time and interest is compounded continuously.
+
 $$P(t)=P(0)e^{\int_0^t r(u)du}$$
+
 The variable \(u\) is simply a dummy variable of integration. It allows us to distinguish between the time being integrated over and the final time \(t\). The integral represents the accumulated continuously compounded interest rate over the entire investment period. Graphically, it represents the area under the instantaneous interest rate curve.
 
 In the special case that the interest rate is constant, \[r(t)=r\], r does not change with time. Substituting this into the accumulated value formula gives the standard continuous compounding formula introduced in Section 1.1. 
@@ -83,6 +85,26 @@ $$r_{eff}(T)=e^{\bar{r}(T)}-1$$
 Unlike the case of a constant interest rate, the effective annual rate depends on the length of the investment period.
 
 ### 1.4 Inflation and real interest rates 
+
+Inflation 
+
+Inflation refers to a sustained increase in the general price level of goods and services in an economy over time. When inflation occurs, the purchasing power of money decreases. This means that the same amount of money can purchase fewer goods and services than before. This is important when analysing investments because an increase in the monetary value of an investment does not necessarily mean an increase in purchasing power.
+
+Nominal and real values 
+There is an important distinction between nominal and real values in economics. For example, suppose your savings increase from £100 to £105, but the price of a basket of goods increases from £100 to £108. Although you have more money than before, you can no longer afford the same basket of goods. Therefore, your nominal wealth has increased, but your real wealth has decreased.
+
+Real interest rate 
+The real interest rate, also known as the inflation-adjusted interest rate, measures the return on an investment after accounting for inflation. The real interest rate tells us the percentage change in the purchasing power of an investment:
+
+$$r_a=\frac{r-r_{inf}}{1+r_{inf}}$$
+
+When interest is compounded multiple times throughout the year or continuously, the quoted nominal interest rate may not represent the actual annual return. We must use the effective annual interest rate when calculating the real interest rate.
+
+$$r_a=\frac{r_{eff}-r_{inf}}{1+r_{inf}}$$
+
+For relatively low inflation rates, the real interest rate can be approximated by subtracting inflation from the effective interest rate.
+
+$$r_a\approx r_{eff}-r_{inf}$$
 
 ## My example
 
@@ -128,9 +150,93 @@ $$A=\text{£...}$$
 (f) Based on the calculations, which account should the student choose and why?
 ## Solved exercises
 
-### Exercise 1.x (from Exercise Sheet 1)
+### Exercise 1.6 
+## Question ##
+Credit card company A charges a 23.4% nominal rate compounded daily, credit card company B charges a 23.5% nominal rate compounded monthly, and credit card company C charges a 24.2% nominal rate compounded annually. Which company offers the best deal?
 
-Question, then your solution.
+## Answer ##
+
+Although company A has the lowest nominal interest rate, it compounds interest more frequently. Just comparing nominal interest rates can be misleading and is insufficient.
+
+To compare,calculate the effective annual interest rate using:
+
+$$r_{eff}=\left(1+\frac{r}{m}\right)^m-1$$
+
+Company A with daily compounding:
+
+Using $r=0.234$ and $m=365$:
+
+$$r_{eff}=(1+\frac{0.234}{365})^{365}-1$$
+
+$$r_{eff}\approx0.26354$$
+
+$$r_{eff}\approx26.35\%$$
+
+Company B with monthly compounding
+
+Using $r=0.235$ and $m=12$:
+
+$$r_{eff}=(1+\frac{0.235}{12})^{12}-1$$
+
+$$r_{eff}\approx0.26207$$
+
+$$r_{eff}\approx26.21\%$$
+
+Company C with annual compounding
+
+Using $r=0.242$ and $m=1$:
+
+$$r_{eff}=(1+\frac{0.242}{1})^1-1$$
+
+$$r_{eff}=1.242-1$$
+
+$$r_{eff}=0.242$$
+
+$$r_{eff}=24.20\%$$
+
+Since interest is compounded only once per year, the nominal interest rate and the effective annual interest rate are equal.
+
+- Company A: 26.35%
+- Company B: 26.21%
+- Company C: 24.20%
+
+Company C offers the best deal because it has the lowest effective annual interest rate of 24.20%. Despite having the highest nominal interest rate, company C has the lowest borrowing cost as interest is compounded less frequently.
+
+### Exercise 1.10 
+
+## Question ##
+
+Derive a formula that expresses a nominal interest rate $r_n$ compounded $n$ times a year in terms of a nominal interest rate $r_m$ compounded $m$ times a year, assuming that both give rise to the same effective interest rate.
+
+## Answer ##
+
+Since both interest rates are equal, must produce the same effective annual interest rate.
+
+$$(1+\frac{r_n}{n})^n-1=(1+\frac{r_m}{m})^m-1$$
+
+Adding 1 to both sides:
+
+$$(1+\frac{r_n}{n})^n=(1+\frac{r_m}{m})^m$$
+
+Taking the nth root of both sides:
+
+$$((1+\frac{r_n}{n})^n)^{\frac{1}{n}}=((1+\frac{r_m}{m})^m)^{\frac{1}{n}}$$
+
+Simplifying:
+
+$$1+\frac{r_n}{n}=(1+\frac{r_m}{m})^{\frac{m}{n}}$$
+
+Subtracting 1 from both sides:
+
+$$\frac{r_n}{n}=(1+\frac{r_m}{m})^{\frac{m}{n}}-1$$
+
+Multiplying both sides by $n$ to make $r_n$ the subject:
+
+$$r_n=n [(1+\frac{r_m}{m})^{\frac{m}{n}}-1]$$
+
+Therefore, the equivalent nominal interest rate compounded $n$ times per year is given by: 
+
+$$r_n=n[(1+\frac{r_m}{m})^{\frac{m}{n}}-1]$$
 
 ## Spreadsheet
 

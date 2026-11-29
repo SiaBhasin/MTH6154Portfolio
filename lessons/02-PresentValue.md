@@ -9,7 +9,7 @@ Present value analysis allows us to convert future payments into their equivalen
 
 ### 2.1 Present value and cash-flow streams
 
-# Time value of money 
+Time value of money 
 The time value of money is the idea that money available today is generally worth more than the same amount of money received in the future, assuming positive interest rates. This is because money received today can be invested to earn interest.
 
 For example, suppose you are offered two options:

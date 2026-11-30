@@ -3,10 +3,11 @@
 [Back to contents](../README.md)
 
 ## Summary
+Previously looked at how interest rates affect the present value of future cash flows and how financial institutions can manage interest rate risk.
 
 ### 4.1 Bonds and their characteristics
 
-### 4.2 Present value of a bond
+### 4.2 Present value of a bond 
 
 ### 4.3 The no-arbitrage principle and fair pricing
 

@@ -168,14 +168,6 @@ $$c=T^2$$
 
 They are useful for constructing portfolios with specific durations and convexities.
 
-Constructing an immunised portfolio process 
-
-1. Calculate the present value, effective duration and convexity of liabilities.
-2. Select assets with suitable maturity dates.
-3. Equate the present values of assets and liabilities.
-4. Equate the effective durations and solve the simultaneous equations to determine the required asset holdings.
-5. Compare asset and liability convexities to establish whether Redington immunisation has been achieved.
-
 Immunisation under annual compounding
 
 When interest is compounded annually, we can simplify the calculations by introducing the discount factor:
@@ -191,13 +183,6 @@ $$V'(r)=-\sum_{i=1}^{n}t_iC_i\beta^{t_i+1}$$
 Second derivative: 
 
 $$V''(r)=\sum_{i=1}^{n}t_i(t_i+1)C_i\beta^{t_i+2}$$
-
-Limitations of immunisation
-Immunisation reduces interest rate risk but does not eliminate every type of financial risk.
-
-Redington immunisation is used to protect against small changes in a common interest rate. Larger changes or changes affecting different maturities differently may reduce its effectiveness.
-
-Portfolios may also need to be rebalanced over time because durations and present values change as payment dates approach.
 
 ## My example
 

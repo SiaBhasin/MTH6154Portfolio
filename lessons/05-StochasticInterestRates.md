@@ -45,28 +45,7 @@ Over one year, a deposit grows by a factor of $e^R$.
 
 ## Answer ##
 
-(a) The expected interest rate is calculated by weighting each possible rate by its probability: 
-
-$$E(R)=\sum_i p_i r_i$$
-
-$$
-E(R)=0.3(0.03)+0.7(0.035)
-$$
-
-$$
-E(R)=0.009+0.0245
-$$
-
-$$
-E(R)=0.0335
-$$
-
-Therefore:
-
-$$
-\boxed{E(R)=3.35\%}
-$$
-
+(a) 
 
 ### Exercise 5.6
 

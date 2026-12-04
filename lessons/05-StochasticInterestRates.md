@@ -8,15 +8,11 @@ In previous lectures, interest rates were assumed to be deterministic, meaning t
 
 ### 5.1 A fixed interest rate model 
 
-### 4.2 Present value of a bond
+### 5.2 Varying interest rate model 
 
-### 4.3 The no-arbitrage principle and fair pricing
+### 5.3 The growth of regular deposits
 
-### 4.4 Bond yield
-
-### 4.5 Term structure of interest rates and spot rates
-
-### 4.6 Forward rates
+### 5.4 Log-normally distributed interest rates
 
 ## My example
 
@@ -45,13 +41,48 @@ Over one year, a deposit grows by a factor of $e^R$.
 
 ## Answer ##
 
-(a) 
+(a) The expected interest rate is the probability-weighted average of the two possible rates:
+
+\(\mathbb{E}(R)=0.3(0.03)+0.7(0.035)=0.0335=3.35\%\)
+
+b) The growth factor using the expected rate is:
+
+\(e^{\mathbb{E}(R)}=e^{0.0335}\approx1.034067444\)
+
+(c) To find the expected growth factor, we first calculate the growth factor in each scenario and then weigh these by their probabilities
+
+\(\mathbb{E}(e^R)=0.3e^{0.03}+0.7e^{0.035}\)
+
+\(\mathbb{E}(e^R)\approx1.034070156\)
+
+(d) The two results are close, but they are not equal. The exponential function is nonlinear and strictly convex, meaning that Jensen's inequality gives:
+
+\(\mathbb{E}(e^R)>e^{\mathbb{E}(R)}\) 
+The inequality is strict because the interest rate has two distinct possible values with positive probabilities. The expected rate is 3.35%, whereas the expected effective one-year return is approximately 3.4070%
 
 ### Exercise 5.6
 
 ## Question ##
 
+Suppose you deposit £100 in a bank account for 10 years. You model the annual interest rates $R_i$ (applying from $t=i-1$ to $t=i$) as an i.i.d. sequence of random variables.
+
+(a) Why do we assume that interest rates are i.i.d.? Is this realistic?
+
+Assume now that $R_i$ is the continuously compounded rate (so that your cash grows by a factor of $\exp(R_i)$ from year $i-1$ to year $i$), with $R_i\sim\mathcal{N}(0.057,0.0008)$. Equivalently, the one-year growth factor $\exp(R_i)\sim\operatorname{LogNormal}(0.057,0.0008)$.
+
+(b) Calculate the mean of the accumulated value after 10 years. Indicate if and where you need to use the fact that the $R_i$ are independent.
+
+(c) Find the probability that the accumulated value will be greater than 110% of its mean.
+
+Assume now instead that $R_i$ is the annually compounded (effective) rate (so that your cash grows by a factor of $1+R_i$ from year $i-1$ to year $i$), with $1+R_i\sim\operatorname{LogNormal}(0.057,0.0008)$.
+
+(d) Calculate the mean of the accumulated value after 10 years. Indicate if and where you need to use the fact that the $R_i$ are independent.
+
+(e) Find the probability that the accumulated value will be greater than 110% of its mean.
+
 ## Answer ##
+
+
 
 ## Spreadsheet
 

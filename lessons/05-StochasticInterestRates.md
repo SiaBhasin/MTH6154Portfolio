@@ -4,11 +4,50 @@
 
 ## Summary
 
-In previous lectures, interest rates were assumed to be deterministic, meaning that they were known in advance. However, this assumption is often unrealistic for long term financial contracts, such as mortgages, savings accounts and investments, where future interest rates may change. Stochastic interest rate models account for this uncertainty by treating interest rates as random variables. Rather than calculating a single guaranteed future value, these models allow us to estimate the expected value of an investment and measure the uncertainty surrounding its outcome.
+In previous lectures, interest rates were assumed to be deterministic, meaning that they were known in advance. However, this assumption is often unrealistic for long term financial contracts, such as mortgages, savings accounts and investments, where future interest rates may change. Stochastic interest rate models account for this uncertainty by treating interest rates as random variables. Rather than calculating a single future value, these models allow us to estimate the expected value and measure the uncertainty surrounding its outcome.
 
 ### 5.1 A fixed interest rate model 
 
+## 5.1.1 What are stochastic interest rates?
+
+A stochastic interest rate is an interest rate whose future value is uncertain. Instead of assuming one known rate, we assign probabilities to possible rates using a random variable.
+
+Suppose a bank is going to offer either 2% or 6% interest next year, each with a probability of 0.5. The expected interest rate would be the average of the possible rates weighted by their probabilities:  \(\mathbb{E}(R)=0.5(0.02)+0.5(0.06)\)=0.04=4\%\)
+
+## 5.1.2 Calculating the accumulated value
+
+In the fixed interest rate model, we do not know the rate in advance, but once it is selected, it remains the same throughout the investment period. If interest is compounded annually, the accumulated value after $n$ years is:
+
+\(A_n=P(1+R)^n\)
+
+where $P$ is the initial investment, $R$ is the random annual effective rate and $n$ is the investment period in years.
+
+The expected accumulated value is the average final balance we would obtain over many hypothetical repetitions of the investment. It does not guarantee that this amount will actually be received:
+
+\(\mathbb{E}(A_n)=P\mathbb{E}((1+R)^n)\)
+
+If there are $m$ possible interest rates, with $r_i$ representing each rate and $p_i$ its probability:
+
+\(\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n\)
+
+## 5.1.3 Expected growth and Jensen’s inequality
+
+For example, investing £100 for two years at the possible rates of 2% and 6% gives:
+- At 2%, the balance is £104.04.
+- At 6%, the balance is £112.36.
+
+\(\mathbb{E}(A_2)=0.5(104.04)+0.5(112.36)\)=108.20\)
+
+The expected balance is £108.20. However, investing £100 at the expected rate of 4% would give £108.16. The results differ because compound interest is nonlinear. 
+
+For $n\geq2$ and $R>-1$, Jensen's inequality gives:
+
+\(\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n\)
+
+The same idea applies to continuous compounding. The accumulated value is $A_n=Pe^{nR}$, and we need to calculate the expected exponential growth factor rather than simply substituting the mean rate.
+
 ### 5.2 Varying interest rate model 
+
 
 ### 5.3 The growth of regular deposits
 

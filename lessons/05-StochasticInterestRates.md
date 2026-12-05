@@ -18,17 +18,17 @@ Suppose a bank is going to offer either 2% or 6% interest next year, each with a
 
 In the fixed interest rate model, we do not know the rate in advance, but once it is selected, it remains the same throughout the investment period. If interest is compounded annually, the accumulated value after $n$ years is:
 
-\(A_n=P(1+R)^n\)
+$$\(A_n=P(1+R)^n\)$$
 
 where $P$ is the initial investment, $R$ is the random annual effective rate and $n$ is the investment period in years.
 
 The expected accumulated value is the average final balance we would obtain over many hypothetical repetitions of the investment. It does not guarantee that this amount will actually be received:
 
-\(\mathbb{E}(A_n)=P\mathbb{E}((1+R)^n)\)
+$$\(\mathbb{E}(A_n)=P\mathbb{E}((1+R)^n)\)$$
 
 If there are $m$ possible interest rates, with $r_i$ representing each rate and $p_i$ its probability:
 
-\(\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n\)
+$$\(\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n\)$$
 
 ## 5.1.3 Expected growth and Jensen’s inequality
 
@@ -36,13 +36,13 @@ For example, investing £100 for two years at the possible rates of 2% and 6% gi
 - At 2%, the balance is £104.04.
 - At 6%, the balance is £112.36.
 
-\(\mathbb{E}(A_2)=0.5(104.04)+0.5(112.36)\)=108.20\)
+$$\(\mathbb{E}(A_2)=0.5(104.04)+0.5(112.36)\)=108.20\)$$
 
 The expected balance is £108.20. However, investing £100 at the expected rate of 4% would give £108.16. The results differ because compound interest is nonlinear. 
 
 For $n\geq2$ and $R>-1$, Jensen's inequality gives:
 
-\(\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n\)
+$$\(\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n\)$$
 
 The same idea applies to continuous compounding. The accumulated value is $A_n=Pe^{nR}$, and we need to calculate the expected exponential growth factor rather than simply substituting the mean rate.
 

@@ -82,7 +82,51 @@ Assume now instead that $R_i$ is the annually compounded (effective) rate (so th
 
 ## Answer ##
 
+(a) The i.i.d. assumption means that the rates are independent and have the same underlying probability distribution. It allows us to calculate the distribution of the sum of normal rates and to multiply expectations of independent growth factors. In reality, rates are influenced by past monetary policy and economic conditions, so consecutive annual rates are unlikely to be completely independent. This assumption is made to simplify the model.
 
+(b) Under continuous compounding, the final balance is:
+
+\(A_{10}=100e^{R_1+\cdots+R_{10}}\)
+
+Let $Y=R_1+\cdots+R_{10}$. Since the rates are independent normal variables, their sum is normal:
+
+\(Y\sim N(10(0.057),10(0.0008))=N(0.57,0.008)\)
+
+The expected accumulated value is:
+
+\(\mathbb{E}(A_{10})=100e^{0.57+0.008/2}=100e^{0.574}\approx177.54\)
+
+Independence is used when determining the variance of $Y$ and its normal distribution, it allows us to write the expectation of the product of growth factors as a product of expectations.
+
+(c) The target is 110% of the unrounded mean:
+
+\(B=1.1(100e^{0.574})\approx195.29\)
+
+\(\mathbb{P}(A_{10}>B)=\mathbb{P}(Y>\ln(B/100))\)
+
+Standardising the normal variable:
+
+\(z=\frac{\ln(1.1)+0.574-0.57}{\sqrt{0.008}}\approx1.1103\)
+
+\(\mathbb{P}(A_{10}>B)=1-\Phi(1.1103)\approx0.1334\)
+
+There is approximately a 13.34% probability that the final balance exceeds 110% of expected value.
+
+(d) Under effective annual compounding:
+
+\(A_{10}=100\prod_{i=1}^{10}(1+R_i)\)
+
+Since $1+R_i\sim\operatorname{LogNormal}(0.057,0.0008)$, taking logarithms gives independent normal variables with same parameters as in part (b):
+
+\(\ln(A_{10}/100)=\sum_{i=1}^{10}\ln(1+R_i)\sim N(0.57,0.008)\)
+
+Independence is used to add the variances of the logarithms and obtain their joint sum distribution. The two models give identical distributions for final wealth:
+
+\(\mathbb{E}(A_{10})\approx177.54\)
+
+(e) Since the final balance has the same distribution as in part (c), the probability is also identical.
+
+\(\mathbb{P}(A_{10}>1.1\mathbb{E}(A_{10}))\approx13.34\%\)
 
 ## Spreadsheet
 

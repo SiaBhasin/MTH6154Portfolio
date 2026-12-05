@@ -113,7 +113,7 @@ Assume now that $R_i$ is the continuously compounded rate (so that your cash gro
 
 (c) Find the probability that the accumulated value will be greater than 110% of its mean.
 
-Assume now instead that $R_i$ is the annually compounded (effective) rate (so that your cash grows by a factor of $1+R_i$ from year $i-1$ to year $i$), with $1+R_i\sim\operatorname{LogNormal}(0.057,0.0008)$.
+Assume now instead that $R_i$ is the annually compounded (effective) rate (so that your cash grows by a factor of $1+R_i$ from year $i-1$ to year $i$), with $1+R_i\sim\LogNormal(0.057,0.0008)$.
 
 (d) Calculate the mean of the accumulated value after 10 years. Indicate if and where you need to use the fact that the $R_i$ are independent.
 
@@ -155,7 +155,7 @@ There is approximately a 13.34% probability that the final balance exceeds 110% 
 
 \(A_{10}=100\prod_{i=1}^{10}(1+R_i)\)
 
-Since $1+R_i\sim\operatorname{LogNormal}(0.057,0.0008)$, taking logarithms gives independent normal variables with same parameters as in part (b):
+Since $1+R_i\sim LogNormal(0.057,0.0008)$, taking logarithms gives independent normal variables with same parameters as in part (b):
 
 \(\ln(A_{10}/100)=\sum_{i=1}^{10}\ln(1+R_i)\sim N(0.57,0.008)\)
 

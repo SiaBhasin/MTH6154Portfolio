@@ -7,6 +7,24 @@ This lesson explores how equities and financial derivatives are traded and value
 
 ### 6.1 Shares and derivatives
 
+What is a share?
+
+A share, also known as an equity, represents partial ownership of a company. When someone buys a share, they may earn a return in two ways:
+- Capital gains: selling the share at a higher price than they originally paid.
+- Dividends: payments made to shareholders from the company's profits or reserves.
+
+The market capitalisation of a company is the total market value of its outstanding shares.
+
+$$\(\text{Market capitalisation}=\text{Share price}\times\text{Number of outstanding shares}\)$$
+
+What is a derivative?
+
+A derivative is a financial contract whose value depends on another asset, known as the underlying asset. For example, the value of an option on a share depends on the price of that share.
+
+Derivatives can be used for:
+- Hedging: reducing exposure to financial risk, for example protecting against a fall in the value of an investment.
+- Speculation: taking on risk in the hope of making a profit from changes in market prices.
+
 ### 6.2 Forward contracts
 
 ### 6.3 Options and their payoffs

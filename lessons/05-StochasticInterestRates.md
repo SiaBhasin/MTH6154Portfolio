@@ -49,9 +49,9 @@ The same idea applies to continuous compounding. The accumulated value is $A_n=P
 Measuring uncertainty
 Variance and standard deviation tell us how uncertain the final amount is:
 
-$$\(\Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\)$$
+$$\(Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\)$$
 
-$$\(\SD(A_n)=\sqrt{\Var(A_n)}\)$$
+$$\(SD(A_n)=\sqrt{\Var(A_n)}\)$$
 
 A higher standard deviation means the final balance is more spread out around its mean. If the balance is measured in pounds, variance is measured in pounds squared, whereas standard deviation is measured in pounds.
 
@@ -83,7 +83,7 @@ $$\(\mathbb{E}(A_n)=P(1+\mu)^n\)$$
 
 Unlike the fixed random-rate model, we can use the mean effective rate to calculate the expected balance in this case. The reason is that a new independent interest rate applies each year. The variance is:
 
-$$\(\Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}]\)$$
+$$\(Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}]\)$$
 
 The formula gives the variance of the final balance, not the variance of the interest rate itself.
 

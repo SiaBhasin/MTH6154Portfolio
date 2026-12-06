@@ -8,13 +8,13 @@ In previous lectures, interest rates were assumed to be deterministic, meaning t
 
 ### 5.1 A fixed interest rate model 
 
-## 5.1.1 What are stochastic interest rates?
+What are stochastic interest rates?
 
 A stochastic interest rate is an interest rate whose future value is uncertain. Instead of assuming one known rate, we assign probabilities to possible rates using a random variable.
 
 Suppose a bank is going to offer either 2% or 6% interest next year, each with a probability of 0.5. The expected interest rate would be the average of the possible rates weighted by their probabilities:  \(\mathbb{E}(R)=0.5(0.02)+0.5(0.06)\)=0.04=4\%\)
 
-## 5.1.2 Calculating the accumulated value
+Calculating the accumulated value
 
 In the fixed interest rate model, we do not know the rate in advance, but once it is selected, it remains the same throughout the investment period. If interest is compounded annually, the accumulated value after $n$ years is:
 
@@ -30,7 +30,7 @@ If there are $m$ possible interest rates, with $r_i$ representing each rate and 
 
 $$\(\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n\)$$
 
-## 5.1.3 Expected growth and Jensen’s inequality
+Expected growth and Jensen’s inequality
 
 For example, investing £100 for two years at the possible rates of 2% and 6% gives:
 - At 2%, the balance is £104.04.
@@ -46,8 +46,46 @@ $$\(\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n\)$$
 
 The same idea applies to continuous compounding. The accumulated value is $A_n=Pe^{nR}$, and we need to calculate the expected exponential growth factor rather than simply substituting the mean rate.
 
+Measuring uncertainty
+Variance and standard deviation tell us how uncertain the final amount is:
+
+$$\(\Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\)$$
+
+$$\(\SD(A_n)=\sqrt{\Var(A_n)}\)$$
+
+A higher standard deviation means the final balance is more spread out around its mean. If the balance is measured in pounds, variance is measured in pounds squared, whereas standard deviation is measured in pounds.
+
 ### 5.2 Varying interest rate model 
 
+How the interest rate changes over time
+
+Unlike the fixed rate model, the varying interest rate model allows a different rate to apply each year. For example, an investment may earn 2% in its first year, 6% in its second year and 3% in its third year.
+
+Let $R_i$ represent the effective interest rate in year $i$. The balance at the end of $n$ years is:
+
+$$\(A_n=P\prod_{i=1}^{n}(1+R_i)\)$$
+
+The symbol $\prod$ means multiply the growth factors for all years.
+
+Independent and identically distributed rates
+
+To make the calculations simpler, we assume that interest rates are independent and identically distributed (i.i.d.).
+- Independent: knowing the interest rate in one year tells us nothing about the interest rate in another year.
+- Identically distributed: the rates follow the same probability distribution each year, with the same mean $\mu$ and variance $\sigma^2$.
+In reality, interest rates tend to be influenced by previous rates and wider economic conditions. Therefore, the i.i.d. assumption makes the model easier to use, but is not realistic.
+
+Expected value and variance of accumulated wealth
+Since the rates are independent, the expectation of their product is equal to the product of their expectations:
+
+$$\(\mathbb{E}(A_n)=P\prod_{i=1}^{n}\mathbb{E}(1+R_i)\)$$
+
+$$\(\mathbb{E}(A_n)=P(1+\mu)^n\)$$
+
+Unlike the fixed random-rate model, we can use the mean effective rate to calculate the expected balance in this case. The reason is that a new independent interest rate applies each year. The variance is:
+
+$$\(\Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}]\)$$
+
+The formula gives the variance of the final balance, not the variance of the interest rate itself.
 
 ### 5.3 The growth of regular deposits
 

@@ -63,7 +63,7 @@ Unlike the fixed rate model, the varying interest rate model allows a different 
 
 Let $R_i$ represent the effective interest rate in year $i$. The balance at the end of $n$ years is:
 
-$$\A_n=P\prod_{i=1}^{n}(1+R_i)\$$
+$$A_n=P\prod_{i=1}^{n}(1+R_i)\$$
 
 The symbol $\prod$ means multiply the growth factors for all years.
 
@@ -83,11 +83,31 @@ $$\\mathbb{E}(A_n)=P(1+\mu)^n\$$
 
 Unlike the fixed random-rate model, we can use the mean effective rate to calculate the expected balance in this case. The reason is that a new independent interest rate applies each year. The variance is:
 
-$$Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}]\$$
+$$Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}\$$
 
 The formula gives the variance of the final balance, not the variance of the interest rate itself.
 
 ### 5.3 The growth of regular deposits
+
+Adding a contribution at the start of each year
+
+So far, we have considered a single initial investment. However, someone saving for a house or retirement may deposit money regularly.
+
+Suppose $P_{i-1}$ is the contribution made at the beginning of year $i$, and $A_{i-1}$ is the balance already held. The contribution is added before interest is earned:
+
+$$\A_i=(A_{i-1}+P_{i-1})(1+R_i)\$$ where $A_0=0$ when the account is initially empty. 
+
+Calculating the expected balance
+
+If annual rates are independent with mean $\mu$, taking expectations gives:
+
+$$\\mathbb{E}(A_i)=(\mathbb{E}(A_{i-1})+P_{i-1})(1+\mu)\$$
+
+For equal annual contributions of $P$:
+
+$$\\mathbb{E}(A_n)=P\sum_{j=1}^{n}(1+\mu)^j\$$
+
+The first contribution earns interest for $n$ years, whereas the last contribution earns interest for only one year. This explains why the growth factors have different powers.
 
 ### 5.4 Log-normally distributed interest rates
 

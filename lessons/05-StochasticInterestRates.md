@@ -12,13 +12,13 @@ What are stochastic interest rates?
 
 A stochastic interest rate is an interest rate whose future value is uncertain. Instead of assuming one known rate, we assign probabilities to possible rates using a random variable.
 
-Suppose a bank is going to offer either 2% or 6% interest next year, each with a probability of 0.5. The expected interest rate would be the average of the possible rates weighted by their probabilities:  \(\mathbb{E}(R)=0.5(0.02)+0.5(0.06)\)=0.04=4\%\)
+Suppose a bank is going to offer either 2% or 6% interest next year, each with a probability of 0.5. The expected interest rate would be the average of the possible rates weighted by their probabilities:  \\mathbb{E}(R)=0.5(0.02)+0.5(0.06)\)=0.04=4\%\
 
 Calculating the accumulated value
 
 In the fixed interest rate model, we do not know the rate in advance, but once it is selected, it remains the same throughout the investment period. If interest is compounded annually, the accumulated value after $n$ years is:
 
-$$\(A_n=P(1+R)^n\)$$
+$$\A_n=P(1+R)^n\$$
 
 where $P$ is the initial investment, $R$ is the random annual effective rate and $n$ is the investment period in years.
 
@@ -49,9 +49,9 @@ The same idea applies to continuous compounding. The accumulated value is $A_n=P
 Measuring uncertainty
 Variance and standard deviation tell us how uncertain the final amount is:
 
-$$\(Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\)$$
+$$\Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\$$
 
-$$\(SD(A_n)=\sqrt{\Var(A_n)}\)$$
+$$\SD(A_n)=\sqrt{Var(A_n)}\$$
 
 A higher standard deviation means the final balance is more spread out around its mean. If the balance is measured in pounds, variance is measured in pounds squared, whereas standard deviation is measured in pounds.
 

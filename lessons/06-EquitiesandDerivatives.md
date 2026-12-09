@@ -54,13 +54,13 @@ An arbitrage opportunity is a strategy that requires no net initial investment, 
 
 An investor could either buy the share today for $S(0)$, or enter a forward contract and invest enough money today to pay $F$ at maturity. Both strategies give the investor the same share at time $T$. Buying today costs $S(0)$, whereas funding the future forward payment costs the present value of $F$, which is $FD(T)$.
 
-$$\S(0)=FD(T)\$$
+$$\\S(0)=FD(T)\$$
 
-$$\F=\frac{S(0)}{D(T)}\$$
+$$\\F=\frac{S(0)}{D(T)}\$$
 
-$$\D(T)=e^{-rT}\$$
+$$\\D(T)=e^{-rT}\$$
 
-$$\F=S(0)e^{rT}\$$
+$$\\F=S(0)e^{rT}\$$
 
 The forward price accounts for the cost of buying the share today and financing it until maturity. It is not necessarily a prediction of the future share price. A fair forward has zero initial contract value.
 

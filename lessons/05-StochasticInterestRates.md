@@ -24,11 +24,11 @@ where $P$ is the initial investment, $R$ is the random annual effective rate and
 
 The expected accumulated value is the average final balance we would obtain over many hypothetical repetitions of the investment. It does not guarantee that this amount will actually be received:
 
-$$\\mathbb{E}(A_n)=P\mathbb{E}((1+R)^n)\$$
+$$\mathbb{E}(A_n)=P\mathbb{E}((1+R)^n)$$
 
 If there are $m$ possible interest rates, with $r_i$ representing each rate and $p_i$ its probability:
 
-$$\\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n\$$
+$$\mathbb{E}(A_n)=P\sum_{i=1}^{m}p_i(1+r_i)^n$$
 
 Expected growth and Jensen’s inequality
 
@@ -36,22 +36,22 @@ For example, investing £100 for two years at the possible rates of 2% and 6% gi
 - At 2%, the balance is £104.04.
 - At 6%, the balance is £112.36.
 
-$$\\mathbb{E}(A_2)=0.5(104.04)+0.5(112.36)\)=108.20\$$
+$$\mathbb{E}(A_2)=0.5(104.04)+0.5(112.36)=108.20\$$
 
 The expected balance is £108.20. However, investing £100 at the expected rate of 4% would give £108.16. The results differ because compound interest is nonlinear. 
 
 For $n\geq2$ and $R>-1$, Jensen's inequality gives:
 
-$$\\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n\$$
+$$\mathbb{E}((1+R)^n)\geq(1+\mathbb{E}(R))^n$$
 
 The same idea applies to continuous compounding. The accumulated value is $A_n=Pe^{nR}$, and we need to calculate the expected exponential growth factor rather than simply substituting the mean rate.
 
 Measuring uncertainty
 Variance and standard deviation tell us how uncertain the final amount is:
 
-$$Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2\$$
+$$Var(A_n)=\mathbb{E}(A_n^2)-\mathbb{E}(A_n)^2$$
 
-$$SD(A_n)=\sqrt{Var(A_n)}\$$
+$$SD(A_n)=\sqrt{Var(A_n)}$$
 
 A higher standard deviation means the final balance is more spread out around its mean. If the balance is measured in pounds, variance is measured in pounds squared, whereas standard deviation is measured in pounds.
 
@@ -63,7 +63,7 @@ Unlike the fixed rate model, the varying interest rate model allows a different 
 
 Let $R_i$ represent the effective interest rate in year $i$. The balance at the end of $n$ years is:
 
-$$A_n=P\prod_{i=1}^{n}(1+R_i)\$$
+$$A_n=P\prod_{i=1}^{n}(1+R_i)$$
 
 The symbol $\prod$ means multiply the growth factors for all years.
 
@@ -77,13 +77,13 @@ In reality, interest rates tend to be influenced by previous rates and wider eco
 Expected value and variance of accumulated wealth
 Since the rates are independent, the expectation of their product is equal to the product of their expectations:
 
-$$\\mathbb{E}(A_n)=P\prod_{i=1}^{n}\mathbb{E}(1+R_i)\$$
+$$\mathbb{E}(A_n)=P\prod_{i=1}^{n}\mathbb{E}(1+R_i)$$
 
-$$\\mathbb{E}(A_n)=P(1+\mu)^n\$$
+$$\mathbb{E}(A_n)=P(1+\mu)^n$$
 
 Unlike the fixed random-rate model, we can use the mean effective rate to calculate the expected balance in this case. The reason is that a new independent interest rate applies each year. The variance is:
 
-$$Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}\$$
+$$Var(A_n)=P^2[((1+\mu)^2+\sigma^2)^n-(1+\mu)^{2n}]$$
 
 The formula gives the variance of the final balance, not the variance of the interest rate itself.
 
@@ -95,21 +95,104 @@ So far, we have considered a single initial investment. However, someone saving 
 
 Suppose $P_{i-1}$ is the contribution made at the beginning of year $i$, and $A_{i-1}$ is the balance already held. The contribution is added before interest is earned:
 
-$$\A_i=(A_{i-1}+P_{i-1})(1+R_i)\$$ where $A_0=0$ when the account is initially empty. 
+$$A_i=(A_{i-1}+P_{i-1})(1+R_i)$$ where $A_0=0$ when the account is initially empty. 
 
 Calculating the expected balance
 
 If annual rates are independent with mean $\mu$, taking expectations gives:
 
-$$\\mathbb{E}(A_i)=(\mathbb{E}(A_{i-1})+P_{i-1})(1+\mu)\$$
+$$\mathbb{E}(A_i)=(\mathbb{E}(A_{i-1})+P_{i-1})(1+\mu)$$
 
 For equal annual contributions of $P$:
 
-$$\\mathbb{E}(A_n)=P\sum_{j=1}^{n}(1+\mu)^j\$$
+$$\mathbb{E}(A_n)=P\sum_{j=1}^{n}(1+\mu)^j$$
 
 The first contribution earns interest for $n$ years, whereas the last contribution earns interest for only one year. This explains why the growth factors have different powers.
 
 ### 5.4 Log-normally distributed interest rates
+
+What is a log-normal distribution? 
+A variable $X$ follows a log-normal distribution when its natural logarithm follows a normal distribution.
+
+$$X\sim LogNormal(\mu,\sigma^2)$$
+
+$$\ln(X)\sim N(\mu,\sigma^2)$$
+
+Equivalently,
+
+$$Y=e^X$$
+
+where $$X\sim N(\mu,\sigma^2)$$
+
+A normal random variable may take negative values. However, since the exponential function is always positive, a log-normally distributed variable can only take positive values. This is useful in financial mathematics when modelling investment growth factors and asset prices, for example, the balance of a savings account should not become negative because of compounding.
+
+The probability density function (PDF) describes how the probability of a continuous random variable is distributed across its possible values. For a log-normally distributed variable:
+
+$$f_Y(y)=\frac{1}{\sqrt{2\pi}\sigma y}e^{-\frac{(\ln(y)-\mu)^2}{2\sigma^2}}$$
+
+for $y>0$.
+
+For $y\leq 0$:
+
+$$f_Y(y)=0$$ because a log-normal variable cannot take negative or zero values.
+
+Multiplication of independent log-normal variables
+
+An important property of the log-normal distribution is that the product of independent log-normally distributed variables also follows a log-normal distribution.
+
+Suppose there are two independent random variables:
+
+$$Y_1\sim LogNormal(\mu_1,\sigma_1^2)$$
+
+$$Y_2\sim LogNormal(\mu_2,\sigma_2^2)$$
+
+These can be expressed as:
+
+$$Y_1=e^{X_1}$$ and $$Y_2=e^{X_2}$$
+
+where:
+
+$$X_1\sim N(\mu_1,\sigma_1^2)$$ and $$X_2\sim N(\mu_2,\sigma_2^2)$$
+
+Multiplying the two log-normal variables:
+
+$$Y_1Y_2=e^{X_1}e^{X_2}$$
+
+$$Y_1Y_2=e^{X_1+X_2}$$
+
+Since the two normal random variables are independent, their means and variances can be added:
+
+$$X_1+X_2\sim N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$$
+
+$$Y_1Y_2\sim LogNormal(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$$
+
+This property is particularly useful when calculating the accumulated value of an investment, as compound interest involves multiplying growth factors across different time periods.
+
+The log-normal interest rate model
+
+The cumulative distribution function allows us to calculate the probability that a random variable is less than or equal to a particular value.
+
+$$S_n\sim LogNormal(n\mu,n\sigma^2)$$
+
+$$S_n=e^X$$
+
+where $$X\sim N(n\mu,n\sigma^2)$$
+
+To calculate the probability that the accumulated growth factor is below a positive value $x$:
+
+$$\mathbb{P}(S_n\leq x)=\mathbb{P}(e^X\leq x)$$
+
+Taking natural logarithms:
+
+$$\mathbb{P}(S_n\leq x)=\mathbb{P}(X\leq\ln(x))$$
+
+Standardising using the mean and standard deviation:
+
+$$\mathbb{P}(S_n\leq x)=\Phi(\frac{\ln(x)-n\mu}{\sqrt{n}\sigma})$$
+
+where $\Phi$ is the cumulative distribution function of the standard normal distribution.
+
+This formula allows investors to calculate the probability of their investment growing by a certain amount, making it useful when assessing financial uncertainty and investment risk.
 
 ## My example
 

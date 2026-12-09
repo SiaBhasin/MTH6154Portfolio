@@ -15,7 +15,7 @@ A share, also known as an equity, represents partial ownership of a company. Whe
 
 The market capitalisation of a company is the total market value of its outstanding shares.
 
-$$\(\text{Market capitalisation}=\text{Share price}\times\text{Number of outstanding shares}\)$$
+$$\\text{Market capitalisation}=\text{Share price}\times\text{Number of outstanding shares}\$$
 
 What is a derivative?
 

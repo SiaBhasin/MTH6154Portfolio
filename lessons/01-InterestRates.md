@@ -58,7 +58,7 @@ For example, a nominal annual interest rate of 5% compounded monthly produces an
 
 #### Equivalent interest rates
 
-Two nominal interest rates $r_1$ and $r_2$, with compounding frequencies {m_1} and {m_2}, are equivalent if they generate the same effective annual return:
+Two nominal interest rates $r_1$ and $r_2$, with compounding frequencies $m_1$ and $m_2$, are equivalent if they generate the same effective annual return:
 
 $$(1+\frac{r_1}{m_1})^{m_1}=(1+\frac{r_2}{m_2})^{m_2}$$
 
@@ -130,7 +130,7 @@ A university student plans to move out after finishing their degree of three yea
 | Initial investment     | £5,000    | £5,000    |
 | Nominal annual interest rate | 4.6% | 4.5%    |
 | Compounding frequency  | Quarterly | Continuously |
-| Investment period      | 4 years   |
+| Investment period      | 3 years   |
 
 The student has a savings target of £6,500, and annual inflation is assumed to remain constant at 2.5%.
 
@@ -153,7 +153,9 @@ $$A=5000\left(1+\frac{0.046}{4}\right)^{4\times3}$$
 
 $$A=5000(1.0115)^{12}$$
 
-$$A=\text{£...}$$
+$$A=\text{£5,735.36}$$
+
+
 
 (b) Calculate the effective annual interest rate for both accounts and determine which offers the higher return.
 
@@ -197,9 +199,9 @@ Using $r=0.235$ and $m=12$:
 
 $$r_{eff}=(1+\frac{0.235}{12})^{12}-1$$
 
-$$r_{eff}\approx0.26207$$
+$$r_{eff}\=0.26202887$$
 
-$$r_{eff}\approx26.21\%$$
+$$r_{eff}\approx26.20\%$$
 
 Company C with annual compounding
 
@@ -229,8 +231,7 @@ Derive a formula that expresses a nominal interest rate $r_n$ compounded $n$ tim
 
 **Solution**
 
-Since both interest rates are equal, must produce the same effective annual interest rate.
-
+Since the two nominal rates are equivalent, they must produce the same effective annual accumulation factor. 
 $$(1+\frac{r_n}{n})^n-1=(1+\frac{r_m}{m})^m-1$$
 
 Adding 1 to both sides:

@@ -48,15 +48,58 @@ Discount factor at time zero is equal to one because an immediate payment does n
 
 For a positive future payment, a higher discount rate reduces its present value because a smaller amount needs to be invested today to generate that payment. Similarly, when interest rates are positive, payments received further into the future have lower present values.
 
-#### Present value with different compounding 
+#### Present value with different compounding frequencies
 The present value formula must account for how frequently interest is compounded.
 
-| Compounding method | Discount factor $D(t)$ | Present value $PV$ |
-| :--- | :---: | :---: |
-| Annual compounding | $(1+r)^{-t}$ | $FV(1+r)^{-t}$ |
-| Compounding $m$ times per year | $(1+\frac{r}{m})^{-mt}$ | $FV(1+\frac{r}{m})^{-mt}$ |
-| Continuous compounding | $e^{-rt}$ | $FV e^{-rt}$ |
-| Variable instantaneous rate | $e^{-\int_0^t r(u)du}$ | $FV e^{-\int_0^t r(u)du}$ |
+**Annual compounding**
+
+Discount factor:
+
+$$D(t)=(1+r)^{-t}$$
+
+Present value:
+
+$$PV=\frac{FV}{(1+r)^t}$$
+
+**Compounding multiple times per year**
+
+Discount factor:
+
+$$D(t)=(1+\frac{r}{m})^{-mt}$$
+
+Present value:
+
+$$PV=\frac{FV}{(1+\frac{r}{m})^{mt}}$$
+
+**Continuous compounding**
+
+Discount factor:
+
+$$D(t)=e^{-rt}$$
+
+Present value:
+
+$$PV=FV e^{-rt}$$
+
+**Variable instantaneous interest rate**
+
+Discount factor:
+
+$$D(t)=e^{-\int_0^t r(u)du}$$
+
+Present value:
+
+$$PV=FV e^{-\int_0^t r(u)du}$$
+
+**Equivalent continuously compounded yield**
+
+Discount factor:
+
+$$D(t)=e^{-\bar{r}(t)t}$$
+
+Present value:
+
+$$PV=FV e^{-\bar{r}(t)t}$$
 
 Remark: For discrete compounding, $r$ represents the quoted nominal annual interest rate when interest is compounded $m$ times per year. For continuous compounding, $r$ represents the continuously compounded annual interest rate.
 
@@ -136,11 +179,11 @@ $$0=\sum_{k=1}^{n}\frac{C_k}{(1+IRR)^{t_k}}-C_0$$
 
 For an investment with a positive initial cost and positive future cash flows, NPV is a decreasing function of the discount rate and a unique IRR exists. An investment is financially attractive if its IRR exceeds the required effective annual rate of return.
 
-| IRR condition | Financial interpretation | Investment decision |
+| IRR condition | Financial interpretation | Decision |
 | :---: | :--- | :---: |
-| $$IRR>r$$ | The internal rate of return exceeds the required rate of return. | Accept |
-| $$IRR=r$$ | The internal rate of return equals the required rate of return. | Indifferent |
-| $$IRR<r$$ | The internal rate of return is below the required rate of return. | Reject |
+| IRR > r | Exceeds the required rate of return. | **Accept** |
+| IRR = r | Equals the required rate of return. | **Indifferent** |
+| IRR < r | Falls below the required rate of return. | **Reject** |
 
 ### 2.5 Annuities and perpetuities
 
@@ -175,7 +218,153 @@ There is an inverse relationship between interest rates and the present value of
 
 ## My example
 
+Comparing competing investment projects
 
+A small business is considering two mutually exclusive investment projects, each requiring an initial investment of £10,000. Project A generates cash flows earlier, whereas Project B generates a larger payment at the end of the investment period.
+
+| Year | Project A | Project B |
+| :---: | ---: | ---: |
+| 0 | -£10,000 | -£10,000 |
+| 1 | £6,000 | £0 |
+| 2 | £6,000 | £12,500 |
+
+The business initially uses an effective annual discount rate of 6%.
+
+(a) Calculate the present value of each project's future cash flows.
+
+$$PV=\sum_{k=1}^{n}\frac{C_k}{(1+r)^{t_k}}$$
+
+Project A
+
+$$PV_A=\frac{6000}{1.06}+\frac{6000}{(1.06)^2}$$
+
+$$PV_A\approx11000.36$$
+
+Project B
+
+$$PV_B=\frac{12500}{(1.06)^2}$$
+
+$$PV_B\approx11124.96$$
+
+The present values of Project A and Project B are £11,000.36 and £11,124.96 respectively.
+
+(b) Calculate the net present value of each project.
+
+$$NPV=PV-C_0$$
+
+Project A 
+
+$$NPV_A=11000.36-10000$$
+
+$$NPV_A\approx1000.36$$
+
+Project B
+
+$$NPV_B=11124.96-10000$$
+
+$$NPV_B\approx1124.96$$
+
+Both projects have positive NPVs and are therefore financially attractive. However, Project B generates approximately £124.60 more in present value and so would be preferred at a discount rate of 6%.
+
+(c) Determine the internal rate of return of each project.
+
+When $$NPV(IRR)=0$$
+
+Project A
+
+Equating the initial investment to the present value of future cash flows:
+
+$$10000=\frac{6000}{1+r_A}+\frac{6000}{(1+r_A)^2}$$
+
+Let $$x=1+r_A$$
+
+Substituting:
+
+$$10000=\frac{6000}{x}+\frac{6000}{x^2}$$
+
+Multiplying by $x^2$:
+
+$$10000x^2=6000x+6000$$
+
+Rearranging and dividing by 2,000:
+
+$$5x^2-3x-3=0$$
+
+$$x=\frac{3\pm\sqrt{69}}{10}$$
+
+Since the annual accumulation factor must be positive, cannot use the negative root.
+
+$$x=\frac{3+\sqrt{69}}{10}$$
+
+Substituting back:
+
+$$1+r_A=\frac{3+\sqrt{69}}{10}$$
+
+$$r_A=\frac{3+\sqrt{69}}{10}-1$$
+
+$$IRR_A\approx13.0662\%$$
+
+Project B
+
+Equating the initial investment to the present value of the future cash flow:
+
+$$10000=\frac{12500}{(1+r_B)^2}$$
+
+Rearranging:
+
+$$(1+r_B)^2=\frac{12500}{10000}$$
+
+Taking the positive square root:
+
+$$1+r_B=\sqrt{1.25}$$
+
+$$r_B=\sqrt{1.25}-1$$
+
+$$IRR_B\approx11.8034\%$$
+
+Project A has a higher IRR despite having a lower NPV at the original discount rate. 
+
+(d) Calculate the NPVs if the discount rate increases to 10%.
+
+If the discount rate increases to 10%, the cash flows must be discounted at the new rate.
+
+Project A
+
+$$NPV_A=\frac{6000}{1.10}+\frac{6000}{(1.10)^2}-10000$$
+
+$$NPV_A\approx413.22$$
+
+Project B
+
+$$NPV_B=\frac{12500}{(1.10)^2}-10000$$
+
+$$NPV_B\approx330.58$$
+
+Both projects have positive NPVs. However, Project A is now preferred because it receives more of its cash flows earlier, making its present value less sensitive to an increase in the discount rate.
+
+(e) Determine the discount rate at which both projects have equal NPVs.
+
+The business is indifferent between the projects when $$NPV_A=NPV_B$$
+
+$$\frac{6000}{1+r}+\frac{6000}{(1+r)^2}-10000=\frac{12500}{(1+r)^2}-10000$$
+
+$$\frac{6000}{1+r}+\frac{6000}{(1+r)^2}=\frac{12500}{(1+r)^2}$$
+
+Multiplying by $(1+r)^2$:
+
+$$6000(1+r)+6000=12500$$
+
+Expanding and rearranging:
+
+$$6000r=500$$
+
+$$r=\frac{500}{6000}$$
+
+$$r\approx8.3333\%$$
+
+(g) Explain which project the business should select.
+
+At a discount rate of 6%, Project B is preferred because it generates a higher NPV despite having a lower IRR. However, at 10%, Project A becomes more attractive because its cash flows are received earlier. This shows how the timing of cash flows and the required rate of return affect investment decisions. Since the projects are mutually exclusive, the business should select the project with the highest positive NPV.
 
 ### Exercise 2.1
 
@@ -315,3 +504,25 @@ The perpetuity has a lower present value because the first payment is delayed by
 ## Spreadsheet
 
 [02-PresentValue.xlsx](../spreadsheets/02-PresentValue.xlsx) 
+
+- What it does: Compares competing investments using discounted cash flows, NPV and IRR, and models loan repayments using balancing present values.
+
+- Which cells to change: In Investment Evaluation, edit C5 and C11:D16 to adjust the discount rate and project cash flows. In Loan Repayment, edit C5:C7 to change the loan principal, interest rate and repayment period.
+
+- What to look at: Compare project NPVs and IRRs, observe how changes in the discount rate affect investment decisions, and examine monthly repayments, total interest costs and outstanding loan balances.
+
+### Investment evaluation
+
+![NPV Sensitivity to Discount Rates](../images/02-NPVSensitivity.png)
+
+The model compares two investment projects with different cash-flow timings. At a discount rate of 6%, Project B has the higher NPV despite having a lower IRR. As the discount rate increases, Project A becomes preferable because more of its cash flows are received earlier. This shows why investment rankings depend on the required rate of return.
+
+### Loan repayment analysis
+
+Using the principle of balancing present values, the model calculates monthly repayments on a £25,000 loan over five years at a nominal annual interest rate of 6.5%.
+
+![Annual Principal and Interest Repayments](../images/02-AnnualRepayments.png)
+
+![Outstanding Loan Balance Over Time](../images/02-LoanBalance.png)
+
+The loan balance gradually falls to zero as the principal is repaid. Although monthly repayments remain constant at approximately £489.15, their composition changes throughout the repayment period. As the outstanding balance decreases, less interest is charged and a greater proportion of each repayment is allocated towards the principal.

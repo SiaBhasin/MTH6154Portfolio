@@ -51,16 +51,12 @@ For a positive future payment, a higher discount rate reduces its present value 
 #### Present value with different compounding 
 The present value formula must account for how frequently interest is compounded.
 
-| Compounding method | Discount factor | Present value |
+| Compounding method | Discount factor $D(t)$ | Present value $PV$ |
 | :--- | :---: | :---: |
-| Annual | $(1+r)^{-t}$ | $FV(1+r)^{-t}$ |
-| Multiple times per year | $(1+\frac{r}{m})^{-mt}$ | $FV(1+\frac{r}{m})^{-mt}$ |
-| Continuous | $e^{-rt}$ | $FV e^{-rt}$ |
-| Variable instantaneous rate | $e^{-\int_0^t r(u)\,du}$ | $FV e^{-\int_0^t r(u)\,du}$ |
-
-Alternatively, using the yield curve introduced in the previous chapter:
-
-$$PV=FV e^{-\bar{r}(t)t}$$
+| Annual compounding | $(1+r)^{-t}$ | $FV(1+r)^{-t}$ |
+| Compounding $m$ times per year | $(1+\frac{r}{m})^{-mt}$ | $FV(1+\frac{r}{m})^{-mt}$ |
+| Continuous compounding | $e^{-rt}$ | $FV e^{-rt}$ |
+| Variable instantaneous interest rate | $e^{-\int_0^t r(u)\,du}$ | $FV e^{-\int_0^t r(u)\,du}$ |
 
 Remark: For discrete compounding, $r$ represents the quoted nominal annual interest rate when interest is compounded $m$ times per year. For continuous compounding, $r$ represents the continuously compounded annual interest rate.
 
@@ -124,13 +120,13 @@ $$NPV=\sum_{k=0}^{n}\frac{a_k}{(1+r)^{t_k}}$$
 
 Here, $a_0$ is negative and $t_0=0$.
 
-| NPV | Interpretation | Investment decision |
-|---|---|---|
-| $NPV>0$ | Generates value above the required return | Accept |
-| $NPV=0$ | Earns exactly the required return | Indifferent |
-| $NPV<0$ | Fails to achieve the required return | Reject |
+| NPV condition | Interpretation | Decision |
+| :---: | :--- | :---: |
+| $NPV>0$ | The present value of future net cash flows exceeds the initial investment cost. | Accept |
+| $NPV=0$ | The present value of future net cash flows equals the initial investment cost. | Indifferent |
+| $NPV<0$ | The present value of future net cash flows is below the initial investment cost. | Reject |
 
-When comparing mutually exclusive projects, the project with the highest positive NPV is preferred at the specified discount rate. NPV depends on the discount rate used. 
+When comparing mutually exclusive investments, the project with the highest positive NPV is preferred at the specified discount rate.
 
 #### Internal rate of return (IRR)
 
@@ -140,11 +136,11 @@ $$0=\sum_{k=1}^{n}\frac{C_k}{(1+IRR)^{t_k}}-C_0$$
 
 For an investment with a positive initial cost and positive future cash flows, NPV is a decreasing function of the discount rate and a unique IRR exists. An investment is financially attractive if its IRR exceeds the required effective annual rate of return.
 
-| Relationship | Interpretation |
-|---|---|
-| $IRR > r$ | Investment earns more than the required return; accept. |
-| $IRR = r$ | Investment earns exactly the required return; indifferent. |
-| $IRR < r$ | Investment earns less than the required return; reject. |
+| IRR condition | Financial interpretation | Investment decision |
+| :---: | :--- | :---: |
+| $IRR>r$ | The internal rate of return exceeds the required rate of return. | Accept |
+| $IRR=r$ | The internal rate of return equals the required rate of return. | Indifferent |
+| $IRR<r$ | The internal rate of return is below the required rate of return. | Reject |
 
 ### 2.5 Annuities and perpetuities
 

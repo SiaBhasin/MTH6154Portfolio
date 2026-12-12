@@ -6,23 +6,13 @@
 Interest rates describe how the value of money changes over time. This lesson looks at how different compounding frequencies affect investment growth, how interest rates can be compared on an equivalent basis, how variable rates influence accumulation, and how inflation affects the purchasing power of money.
 
 ### 1.1 Interest rates and compounding
-An interest rate tells us how much money is earned from saving or investing, or how much extra money someone must pay when borrowing.
-
-Under simple interest, interest is calculated only on the original investment, known as the principal. The accumulated value therefore increases linearly over time:
+Under simple interest, interest is calculated only on the original principal, causing the accumulated investment value to increase linearly over time. 
 
 $$A=P(1+rt)$$
 
 where $P$ is the principal, $r$ is the annual interest rate, and $t$ is the investment period in years.
 
-Compound interest allows an investment to grow over time, as interest is calculated on both the initial amount known as the principal and interest accumulated in previous periods. The frequency of compounding affects the final value of the investment, the investment grows at an increasing rate over time, assuming a constant positive interest rate. Compounding can occur annually ($m=1$), semi-annually ($m=2$), quarterly ($m=4$) or monthly ($m=12$).
-
-For example, suppose you invest £1,000 at 5% interest compounded annually.
-- After the first year, you have £1,050.
-- In the second year, interest is calculated on £1,050 rather than the original £1,000.
-
-This means the balance grows faster over time because previously earned interest also earns interest.
-
-The accumulated value of an investment can be calculated using:
+Unlike simple interest, compound interest is calculated on both the initial principal and previously accumulated interest.
 
 $$A=P(1+\frac{r}{m})^{mt}$$
 
@@ -30,9 +20,9 @@ where $P$ is the principal, $r$ is the annual interest rate, $m$ is the number o
 
 #### Continuous compounding
 
-Continuous compounding takes this a step further by considering what happens when interest is added increasingly frequently. As the number of compounding periods approaches infinity, the accumulated value converges to:
+As the frequency of compounding approaches infinity, accumulated investment value converges to:
 
-$$\lim_{m\to\infty}P\left(1+\frac{r}{m}\right)^{mt}=Pe^{rt}$$
+$$\lim_{m\to\infty}P(1+\frac{r}{m})^{mt}=Pe^{rt}$$
 
 Under continuous compounding:
 
@@ -62,11 +52,17 @@ Two nominal interest rates $r_1$ and $r_2$, with compounding frequencies $m_1$ a
 
 $$(1+\frac{r_1}{m_1})^{m_1}=(1+\frac{r_2}{m_2})^{m_2}$$
 
+Rearranging to calculate the equivalent nominal interest rate:
+
+$$r_2=m_2[(1+\frac{r_1}{m_1})^{\frac{m_1}{m_2}}-1]$$
+
+Equivalent interest rates produce identical annual accumulation factors, despite differences in quoted rates and compounding frequencies.
+
 ### 1.3 Variable interest rates and the yield curve 
 
 #### Instantaneous interest rates
 
-So far, we have assumed that interest rates remain constant throughout an investment period. However, in reality, interest rates can increase or decrease over time due to changes in inflation, monetary policy and economic conditions. A variable interest rate is an interest rate that changes over time. The instantaneous interest rate, denoted by \(r(t)\), is the continuously compounded interest rate at a particular moment in time, \(t\).
+Interest rates can increase or decrease over time due to changes in inflation, monetary policy and economic conditions. A variable interest rate is an interest rate that changes over time. The instantaneous interest rate, denoted by \(r(t)\), is the continuously compounded interest rate at a particular moment in time, \(t\).
 
 The investment value evolves according to:
 
@@ -78,13 +74,13 @@ $$P(t)=P(0)e^{\int_0^t r(u)\,du}$$
 
 The accumulated value formula allows us to calculate the future value of an investment when the interest rate changes over time and interest is compounded continuously.
 
-The variable \(u\) is simply a dummy variable of integration. It allows us to distinguish between the time being integrated over and the final time \(t\). The integral represents the accumulated continuously compounded interest rate over the entire investment period. Graphically, it represents the area under the instantaneous interest rate curve. When the rate is constant, this expression reduces to the standard continuous compounding formula.
+The integral captures the cumulative effect of the instantaneous interest rate over the investment period. Graphically, it represents the area under the instantaneous interest rate curve. When the rate is constant, this expression reduces to the standard continuous compounding formula.
 
 #### The yield curve
 
-With interest rates changing over time, it can be useful to calculate a single average interest rate for the entire investment period. In this model, the yield curve describes the average continuously compounded instantaneous interest rate from the present to each possible investment maturity, denoted by \(\bar r(t)\), it produces the same accumulated value as the variable interest rate. It is calculated by integrating the instantaneous interest rate and dividing by the length of the investment period:
+The yield curve describes the average continuously compounded instantaneous interest rate from the present to each possible investment maturity, denoted by \(\bar r(t)\): 
 
-$$\bar{r}(t)=\frac{1}{t}\int_0^t r(u)du$$ 
+$$\bar{r}(t)=\frac{1}{t}\int_0^t r(u)\,du$$
 
 Using the yield curve, the accumulated value can also be expressed as:
 
@@ -92,33 +88,31 @@ $$P(t)=P(0)e^{\bar{r}(t)t}$$
 
 The corresponding effective annual interest rate is:
 
-$$r_{eff}(T)=e^{\bar{r}(T)}-1$$
+$$r_{eff}(t)=e^{\bar{r}(t)}-1$$
 
-For example, if the instantaneous rate is 3% during the first year and 5% during the second year, the equivalent two-year continuously compounded yield is 4%.
+For example, if the instantaneous rate is 3% during the first year and 5% during the second year, $$\bar{r}(2)=\frac{0.03+0.05}{2}=4\%$$, the equivalent two year continuously compounded yield is 4%.
 
-Unlike the case of a constant interest rate, the effective annual rate depends on the length of the investment period.
+Unlike constant interest rates, the equivalent yield may differ across investment maturities.
 
 ### 1.4 Inflation and real interest rates 
 
 #### Inflation 
 
-Inflation refers to a sustained increase in the general price level of goods and services in an economy over time. When inflation occurs, the purchasing power of money decreases. This means that the same amount of money can purchase fewer goods and services than before. This is important when analysing investments because an increase in the monetary value of an investment does not necessarily mean an increase in purchasing power.
-
-#### Nominal and real values 
-
-There is an important distinction between nominal and real values in economics. For example, suppose your savings increase from £100 to £105, but the price of a basket of goods increases from £100 to £108. Although you have more money than before, you can no longer afford the same basket of goods. Therefore, your nominal wealth has increased, but your real wealth has decreased.
+Inflation reduces the purchasing power of money. For example, suppose your savings increase from £100 to £105, but the price of a basket of goods increases from £100 to £108. Although you have more money than before, you can no longer afford the same basket of goods. Therefore, your nominal wealth has increased, but your real wealth has decreased.
 
 #### Real interest rate 
 
-The real interest rate, also known as the inflation-adjusted interest rate, measures the return on an investment after accounting for inflation. The real interest rate tells us the percentage change in the purchasing power of an investment:
+The real interest rate measures the percentage change in the purchasing power of an investment after accounting for inflation.
 
-$$r_a=\frac{r-r_{inf}}{1+r_{inf}}$$
+Let \(r_{eff}\) represent the effective annual interest rate and \(r_{inf}\) represent the annual inflation rate:
 
-When interest is compounded multiple times throughout the year or continuously, the quoted nominal interest rate may not represent the actual annual return. We must use the effective annual interest rate when calculating the real interest rate.
+$$1+r_a=\frac{1+r_{eff}}{1+r_{inf}}$$
+
+Rearranging: 
 
 $$r_a=\frac{r_{eff}-r_{inf}}{1+r_{inf}}$$
 
-For relatively low inflation rates, the real interest rate can be approximated by subtracting inflation from the effective interest rate.
+For relatively low inflation rates:
 
 $$r_a\approx r_{eff}-r_{inf}$$
 
@@ -128,18 +122,20 @@ A university student plans to move out after finishing their degree of three yea
 |                        | Account A | Account B |
 |------------------------|-----------|-----------|
 | Initial investment     | £5,000    | £5,000    |
-| Nominal annual interest rate | 4.6% | 4.5%    |
+| Nominal annual interest rate | 4.60% | 4.50%    |
 | Compounding frequency  | Quarterly | Continuously |
-| Investment period      | 3 years   |
+| Investment period      | 3 years   | 3 years   |
 
 The student has a savings target of £6,500, and annual inflation is assumed to remain constant at 2.5%.
 
 Questions to investigate:
 
 (a) Calculate the accumulated value of each investment after three years.
-Using the compound interest formula:
 
-$$A=P\left(1+\frac{r}{m}\right)^{mt}$$
+Account A
+
+Using the discrete compound interest formula:
+$$A=P(1+\frac{r}{m})^{mt}$$
 
 Where:
 - $P=5000$ (initial investment)
@@ -149,23 +145,119 @@ Where:
 
 Substituting these values into the formula:
 
-$$A=5000\left(1+\frac{0.046}{4}\right)^{4\times3}$$
+$$A_A=5000(1+\frac{0.046}{4})^{4\times3}$$
 
-$$A=5000(1.0115)^{12}$$
+$$A_A=5000(1.0115)^{12}$$
 
-$$A=\text{£5,735.36}$$
+$$A_A\approx\text{£}5,735.36$$
 
+Account B
 
+Using the continuous compounding formula:
+
+$$A=Pe^{rt}$$
+
+$$A_B=5000e^{0.045\times3}$$
+
+$$A_B=5000e^{0.135}$$
+
+$$A_B\approx\text{£}5,722.68$$
+
+The difference in accumulated investment value is:
+$$A_A-A_B=5735.36-5722.68=\text{£}12.68$$
+
+Account A generates approximately £12.68 more accumulated wealth over the three years.
 
 (b) Calculate the effective annual interest rate for both accounts and determine which offers the higher return.
 
-(c) Calculate the nominal annual interest rate Account A would need to offer to be equivalent to Account B.
+Account A
 
-(d) Determine how long it would take to reach the savings target of £6,500 using each account.
+$$r_{eff,A}=(1+\frac{0.046}{4})^4-1$$
 
-(e) Calculate the real effective annual interest rate for both accounts after accounting for inflation.
+$$r_{eff,A}=(1.0115)^4-1$$
+
+$$r_{eff,A}\approx0.0467996$$
+
+$$r_{eff,A}\approx4.6800\%$$
+
+Account B
+
+$$r_{eff,B}=e^{0.045}-1$$
+
+$$r_{eff,B}\approx0.0460279$$
+
+$$r_{eff,B}\approx4.6028\%$$
+
+Account A provides a higher effective annual interest rate despite compounding less frequently.
+
+(c) Calculate the equivalent nominal interest rate.
+
+To calculate the nominal annual interest rate Account A would need to offer to match Account B, need to equal their annual accumulation factors: 
+
+$$(1+\frac{r_A}{4})^4=e^{0.045}$$
+
+$$1+\frac{r_A}{4}=e^{\frac{0.045}{4}}$$
+
+$$\frac{r_A}{4}=e^{\frac{0.045}{4}}-1$$
+
+$$\frac{r_A}{4}=e^{\frac{0.045}{4}}-1$$
+
+$$r_A\approx0.0452541$$
+
+Account A would need to offer a nominal annual interest rate of approximately 4.5254%, compounded quarterly, to generate the same effective annual return as Account B.
+
+(d) Calculate the time required to reach the savings target.
+Account A
+
+$$6500=5000(1+\frac{0.046}{4})^{4t}$$
+
+$$1.3=(1.0115)^{4t}$$
+
+$$\ln(1.3)=4t\ln(1.0115)$$
+
+$$t=\frac{\ln(1.3)}{4\ln(1.0115)}$$
+
+$$t\approx5.7363\text{ years}$$
+
+Account B 
+
+$$6500=5000e^{0.045t}$$
+
+$$1.3=e^{0.045t}$$
+
+$$\ln(1.3)=0.045t$$
+
+$$t=\frac{\ln(1.3)}{0.045}$$
+
+$$t\approx5.8303\text{ years}$$
+
+Neither account achieves the £6,500 savings target within three years. However, Account A reaches the target sooner in 5.74 years.
+
+(e) Calculate the real effective annual interest rate.
+
+Using this formula: $$r_a=\frac{r_{eff}-r_{inf}}{1+r_{inf}}$$
+
+Account A
+
+$$r_{a,A}=\frac{0.0467996-0.025}{1+0.025}$$
+
+$$r_{a,A}=\frac{0.0217996}{1.025}$$
+
+$$r_{a,A}\approx2.1268\%$$
+
+Account B
+
+$$r_{a,B}=\frac{0.04602786-0.025}{1+0.025}$$
+
+$$r_{a,B}=\frac{0.02102786}{1.025}$$
+
+$$r_{a,B}\approx2.0515\%$$
+
+Both accounts have positive real effective annual interest rates, indicating an increase in purchasing power.
 
 (f) Based on the calculations, which account should the student choose and why?
+
+Account A is the better option as it offers a higher effective annual interest rate, resulting in a greater final investment value and real return. Although Account B compounds continuously, its lower quoted interest rate makes it less competitive. Both accounts earn returns above inflation, increasing the purchasing power of the student's savings. However, neither reaches the £6,500 target within three years, so the student would need to save more or invest for longer.
 
 ## Solved exercises
 
@@ -181,17 +273,17 @@ Although company A has the lowest nominal interest rate, it compounds interest m
 
 To compare,calculate the effective annual interest rate using:
 
-$$r_{eff}=\left(1+\frac{r}{m}\right)^m-1$$
+$$r_{eff}=(1+\frac{r}{m})^m-1$$
 
 Company A with daily compounding:
 
 Using $r=0.234$ and $m=365$:
 
-$$r_{eff}=(1+\frac{0.234}{365})^{365}-1$$
+$$r_{eff,B}=(1+\frac{0.235}{12})^{12}-1$$
 
-$$r_{eff}\approx0.26354$$
+$$r_{eff,B}\approx0.26203887$$
 
-$$r_{eff}\approx26.35\%$$
+$$r_{eff,B}\approx26.2039\%$$
 
 Company B with monthly compounding
 
@@ -207,13 +299,11 @@ Company C with annual compounding
 
 Using $r=0.242$ and $m=1$:
 
-$$r_{eff}=(1+\frac{0.242}{1})^1-1$$
+$$r_{eff,C}=(1+\frac{0.242}{1})^1-1$$
 
-$$r_{eff}=1.242-1$$
+$$r_{eff,C}=0.242$$
 
-$$r_{eff}=0.242$$
-
-$$r_{eff}=24.20\%$$
+$$r_{eff,C}=24.2000\%$$
 
 Since interest is compounded only once per year, the nominal interest rate and the effective annual interest rate are equal.
 
@@ -262,16 +352,6 @@ $$r_n=n[(1+\frac{r_m}{m})^{\frac{m}{n}}-1]$$
 
 [01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx)
 
-This workbook investigates how alternative interest rate conventions affect investment accumulation, effective annual returns and purchasing power. 
-
-It consists of four worksheets: 
-- **Overview:** Model documentation, assumptions and navigation.
-- **Account Comparison:** A comparison of competing savings accounts, including nominal and real returns, equivalent interest rates and savings targets.
-- **Compounding:** An analysis of investment growth under simple, discrete and continuous compounding.
-- **Variable Rates:** A model of instantaneous interest rates and the corresponding yield curve.
-
-### How to use the workbook
-
-Change the blue input cells to explore alternative initial investments, nominal interest rates, compounding frequencies, inflation rates and investment horizons.
-
-The calculated outputs and charts update automatically. Model validation checks reconcile manual calculations against independent calculations and built-in Excel functions where applicable.
+- **What it does:** Compares savings accounts, calculates nominal, effective and real interest rates, and shows investment growth under different compounding methods and variable interest rates.
+- **Which cells to change:** Edit the blue input cells to adjust the initial investment, interest rates, compounding frequency, investment period, inflation rate and savings target.
+- **What to look at:** Compare the final investment values, effective annual returns, purchasing power and time required to reach the savings target. The charts illustrate the effects of compounding and changing interest rates, the validation checks confirm the accuracy of the calculations.

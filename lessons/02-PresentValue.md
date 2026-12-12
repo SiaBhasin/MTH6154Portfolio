@@ -120,11 +120,11 @@ $$NPV=\sum_{k=0}^{n}\frac{a_k}{(1+r)^{t_k}}$$
 
 Here, $a_0$ is negative and $t_0=0$.
 
-| NPV condition | Interpretation | Decision |
+| NPV condition | Financial interpretation | Decision |
 | :---: | :--- | :---: |
-| $$NPV>0$$ | The present value of future net cash flows exceeds the initial investment cost. | Accept |
-| $$NPV=0$$ | The present value of future net cash flows equals the initial investment cost. | Indifferent |
-| $$NPV<0$$ | The present value of future net cash flows is below the initial investment cost. | Reject |
+| NPV > 0 | Creates value above the required return. | **Accept** |
+| NPV = 0 | Earns exactly the required return. | **Indifferent** |
+| NPV < 0 | Fails to achieve the required return. | **Reject** |
 
 When comparing mutually exclusive investments, the project with the highest positive NPV is preferred at the specified discount rate.
 

@@ -53,10 +53,10 @@ The present value formula must account for how frequently interest is compounded
 
 | Compounding method | Discount factor $D(t)$ | Present value $PV$ |
 | :--- | :---: | :---: |
-| Annual compounding | $(1+r)^{-t}$ | $FV(1+r)^{-t}$ |
-| Compounding $m$ times per year | $(1+\frac{r}{m})^{-mt}$ | $FV(1+\frac{r}{m})^{-mt}$ |
-| Continuous compounding | $e^{-rt}$ | $FV e^{-rt}$ |
-| Variable instantaneous interest rate | $e^{-\int_0^t r(u)\,du}$ | $FV e^{-\int_0^t r(u)\,du}$ |
+| Annual compounding | $$(1+r)^{-t}$$ | $$FV(1+r)^{-t}$$ |
+| Compounding $m$ times per year | $$(1+\frac{r}{m})^{-mt}$$ | $$FV(1+\frac{r}{m})^{-mt}$$ |
+| Continuous compounding | $$e^{-rt}$$ | $$FV e^{-rt}$$ |
+| Variable instantaneous interest rate | $$e^{-\int_0^t r(u)\,du}$$ | $$FV e^{-\int_0^t r(u)\,du}$$ |
 
 Remark: For discrete compounding, $r$ represents the quoted nominal annual interest rate when interest is compounded $m$ times per year. For continuous compounding, $r$ represents the continuously compounded annual interest rate.
 
@@ -122,9 +122,9 @@ Here, $a_0$ is negative and $t_0=0$.
 
 | NPV condition | Interpretation | Decision |
 | :---: | :--- | :---: |
-| $NPV>0$ | The present value of future net cash flows exceeds the initial investment cost. | Accept |
-| $NPV=0$ | The present value of future net cash flows equals the initial investment cost. | Indifferent |
-| $NPV<0$ | The present value of future net cash flows is below the initial investment cost. | Reject |
+| $$NPV>0$$ | The present value of future net cash flows exceeds the initial investment cost. | Accept |
+| $$NPV=0$$ | The present value of future net cash flows equals the initial investment cost. | Indifferent |
+| $$NPV<0$$ | The present value of future net cash flows is below the initial investment cost. | Reject |
 
 When comparing mutually exclusive investments, the project with the highest positive NPV is preferred at the specified discount rate.
 
@@ -138,9 +138,9 @@ For an investment with a positive initial cost and positive future cash flows, N
 
 | IRR condition | Financial interpretation | Investment decision |
 | :---: | :--- | :---: |
-| $IRR>r$ | The internal rate of return exceeds the required rate of return. | Accept |
-| $IRR=r$ | The internal rate of return equals the required rate of return. | Indifferent |
-| $IRR<r$ | The internal rate of return is below the required rate of return. | Reject |
+| $$IRR>r$$ | The internal rate of return exceeds the required rate of return. | Accept |
+| $$IRR=r$$ | The internal rate of return equals the required rate of return. | Indifferent |
+| $$IRR<r$$ | The internal rate of return is below the required rate of return. | Reject |
 
 ### 2.5 Annuities and perpetuities
 
@@ -264,7 +264,7 @@ A perpetuity pays £2,500 every year. The effective annual interest rate is 4%. 
 
 (c) The first payment is in 10 years' time.
 
-**Answer**
+**Solution**
 
 (a) Since the first payment occurs in one year's time, we can use the standard perpetuity formula:
 

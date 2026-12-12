@@ -128,8 +128,6 @@ A university student plans to move out after finishing their degree of three yea
 
 The student has a savings target of £6,500, and annual inflation is assumed to remain constant at 2.5%.
 
-Questions to investigate:
-
 (a) Calculate the accumulated value of each investment after three years.
 
 Account A

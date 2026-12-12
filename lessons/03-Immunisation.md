@@ -4,155 +4,147 @@
 
 ## Summary
 
-In the previous topic, looked at how present value allows us to compare cash flows occurring at different points in time. However, these calculations generally assumed that the interest rate was known.
+Previously, we looked at how present value allows us to compare cash flows occurring at different points in time. However, we assumed that the interest rate was known. In reality, interest rates can change, affecting the present value of both assets and liabilities, creating interest rate risk. This lesson introduces duration and convexity as measures of interest rate sensitivity, and Redington immunisation as a method of protecting the surplus of assets over liabilities against small changes in interest rates.
 
-In reality, interest rates can change, affecting the present value of both assets and liabilities. This creates uncertainty for individuals, businesses, banks and pension funds that need to meet future financial obligations.
+### 3.1 Interest rate risk and present value
 
-This lecture introduces immunisation, a risk management technique that involves selecting assets in such a way that changes in interest rates have a limited effect on an organisation's ability to meet its liabilities.
+#### Interest rate risk 
 
-### 3.1 Interest rate risk and immunisation
+Interest rate risk refers to the possibility that changes in interest rates affect the value of financial assets and liabilities. There is an inverse relationship between interest rates and the present value of positive future payments. When interest rates increase, future payments have a lower present value because they are discounted more heavily. When interest rates decrease, future payments become more valuable today.
 
-Interest rate risk 
+#### Present value as a function of interest rates
 
-Interest rate risk refers to the possibility that changes in interest rates affect the value of financial assets and liabilities. There is an inverse relationship between interest rates and the present value of positive future payments.
+For cash flows $C_i$ at times $t_i$, the present value is:
 
-When interest rates increase, future payments have a lower present value because they are discounted more heavily. Conversely, when interest rates decrease, future payments become more valuable today.
+$$V(r)=\sum_{i=1}^{m}C_iD(t_i;r)$$
 
-Assets and liabilities
-In financial mathematics, assets and liabilities can be represented as cash-flow streams.
-- Assets represent financial resources or incoming payments, such as income from investments and bonds.
-- Liabilities represent financial obligations or outgoing payments, such as loan repayments and pension payments.
+Under continuous compounding: 
 
-Immunisation and hedging
+$$V(r)=\sum_{i=1}^{m}C_ie^{-rt_i}$$
+
+Differentiating with respect to the interest rate gives:
+
+$$V'(r)=-\sum_{i=1}^{m}t_iC_ie^{-rt_i}$$
+
+For positive future cash flows, $V'(r)<0$. Therefore, present value decreases as the interest rate increases.
+
+GRAPH - EXCEL
+
+#### Immunisation and hedging
 
 Even when the present value of assets equals the present value of liabilities, this does not necessarily mean that an organisation is protected against financial risk.
 
 Suppose a pension fund has assets and liabilities worth £100,000 each. Following an interest rate change, the value of its assets falls to £90,000, while its liabilities fall to £95,000. The pension fund now faces a funding shortfall of £5,000.
 
-Immunisation aims to prevent this situation by selecting assets that respond to interest rate changes in a similar way to liabilities. It is a form of hedging, which involves reducing exposure to financial risk rather than attempting to predict future market movements.
-
-Present value as a function of interest rates
-
-Since present value depends on the interest rate, we can express it as a function of \(r\). For a cash-flow stream containing \(m\) payments:
-
-$$V(r)=\sum_{i=1}^{m}C_iD(t_i;r)$$
-
-Where:
-- \(V(r)\) is the present value of the cash-flow stream.
-- \(C_i\) is the amount of the individual payment.
-- \(t_i\) is the time at which the payment occurs.
-- \(D(t_i;r)\) is the corresponding discount factor.
-- \(r\) is the interest rate.
-
-For continuously compounded interest, the discount factor is \(e^{-rt_i}\): 
-
-$$V(r)=\sum_{i=1}^{m}C_ie^{-rt_i}$$
-
-For positive future cash flows, the derivative is negative. This confirms mathematically that present value decreases as interest rates increase.
+Even when the present value of assets equals the present value of liabilities, this does not necessarily mean that an organisation is protected against financial risk.
 
 ### 3.2 Duration and effective duration 
 
-Two investments may have the same present value but generate payments at very different points in time. An investment that generates payments further into the future is generally more sensitive to interest rate changes. Duration and effective duration help us measure and understand this sensitivity.
+#### Duration 
+Duration is the weighted average time at which payments in a cash-flow stream occur, where the weights are determined by the present values of the individual payments. Payments with larger present values receive greater weights. For positive cash flows, duration lies between the earliest and latest payment times.
 
-Duration 
-Duration is the weighted average time at which payments in a cash-flow stream occur, where the weights are determined by the present values of the individual payments: 
+$$\tau=\frac{\sum_{i=1}^{m}t_iC_iD(t_i;r)}{V(r)}$$
 
-$$\tau=\frac{\sum_{i=1}^{m}t_iC_iD(t_i)}{V(r)}$$
+Under continuous compounding: 
 
-Rather than treating every payment equally, duration gives greater importance to payments with larger present values. For positive cash flows, duration always lies between the earliest and latest payment times.
+$$\tau=\frac{\sum_{i=1}^{m}t_iC_ie^{-rt_i}}{\sum_{i=1}^{m}C_ie^{-rt_i}}$$
 
-Effective duration 
+#### Effective duration 
 
-Effective duration measures the sensitivity of present value to small changes in interest rates: 
+Effective duration measures the relative sensitivity of present value to small changes in interest rates: 
 
 $$\nu=-\frac{V'(r)}{V(r)}$$
 
-The derivative \(V'(r)\) measures how quickly present value changes as the interest rate changes. Dividing by \(V(r)\) expresses this change relative to the original present value. The negative sign ensures that effective duration is positive for positive future cash flows.
+Dividing the derivative by the present value expresses the sensitivity relative to the original investment value. The negative sign ensures that effective duration is positive for positive future cash flows. A higher effective duration indicates a greater proportional change in present value for a given change in the interest rate.
 
-A higher effective duration indicates greater exposure to interest rate risk.
+#### Relationship between duration and effective duration
+Although duration and effective duration measure different things, they are mathematically related through compounding:
 
-Relationship between duration and effective duration
-Although duration and effective duration measure different things, they are mathematically related through the compounding method.
+Continuous compounding
 
-Continuous compounding: $$\nu=\tau$$
+$$\nu=\tau$$
 
-Annual compounding: $$\nu=\frac{\tau}{1+r}$$
+Annual compounding
 
-Compounding n times per year: $$\nu=\frac{\tau}{1+\frac{r}{n}}$$
+$$\nu=\frac{\tau}{1+r}$$
+
+Compounding $n$ times per year
+
+$$\nu=\frac{\tau}{1+\frac{r}{n}}$$
 
 When interest is compounded continuously, duration and effective duration are equal. Under other compounding methods, an adjustment is required.
 
-First-order approximation
+#### First-order approximation of present value
 
 Effective duration can be used to estimate how much an investment's present value changes following a small change in interest rates.
 
-Let \(\epsilon\) represent the change in the interest rate.
+Let $\epsilon$ represent the change in the interest rate.
 
 Using a first-order Taylor approximation:
 
 $$V(r+\epsilon)\approx V(r)+V'(r)\epsilon$$
 
+From the definition of effective duration:
+
 $$V'(r)=-\nu V(r)$$
 
-Substituting and simplifying gives: $$V(r+\epsilon)\approx V(r)(1-\nu\epsilon)$$
+Substituting and simplifying gives:
+
+$$V(r+\epsilon)\approx V(r)(1-\nu\epsilon)$$
 
 This formula allows us to estimate the new present value without recalculating the entire cash-flow stream.
 
 ### 3.3 Convexity 
 
-Effective duration provides a linear approximation of how present value changes when interest rates change. However, the relationship between present value and interest rates is not linear.
-
-Convexity measures the curvature of the present value function and accounts for changes in its slope. Including convexity allows us to obtain a more accurate estimate of present value following an interest rate change.
-
-Convexity is defined as:
+Effective duration provides a linear approximation of the relationship between present value and interest rates. However, the actual relationship is curved, meaning that the approximation becomes less accurate as the interest rate change increases. Convexity measures the curvature of the present value function and accounts for changes in its slope. It helps to obtain a more accurate estimate of present value following an interest rate change.
 
 $$c=\frac{V''(r)}{V(r)}$$
 
 Where \(V''(r)\) is the second derivative of present value with respect to the interest rate.
 
-Convexity under continuous compounding
 For continuously compounded interest:
+
 $$V''(r)=\sum_{i=1}^{m}t_i^2C_ie^{-rt_i}$$
 
 Substituting into the convexity formula:
 
 $$c=\frac{\sum_{i=1}^{m}t_i^2C_ie^{-rt_i}}{\sum_{i=1}^{m}C_ie^{-rt_i}}$$
 
-Second-order approximation
+Under continuous compounding, convexity can therefore be interpreted as the present value weighted average of the squared payment times.
 
-By including the second derivative in the Taylor approximation, we obtain
+#### Second-order approximation of present value
+
+Second derivative in the Taylor approximation gives:
+
+$$V(r+\epsilon)\approx V(r)+V'(r)\epsilon+\frac{1}{2}V''(r)\epsilon^2$$
+
+Using the definitions of effective duration and convexity:
 
 $$V(r+\epsilon)\approx V(r)(1-\nu\epsilon+\frac{1}{2}c\epsilon^2)$$
 
-The first-order term accounts for effective duration, while the second-order term accounts for convexity.
+The first-order term accounts for the effect of effective duration, while the second-order term accounts for convexity. Including convexity provides a more accurate approximation of present value for small interest rate changes.
+
+CHART - EXCEL
 
 ### 3.4 Redington immunisation 
 
-Redington immunisation is a technique used to construct an asset portfolio that protects an organisation's ability to meet its liabilities following small changes in interest rates.
+Redington immunisation involves constructing an asset portfolio that protects an organisation's ability to meet its liabilities following small changes in interest rates.
 
-Let \(V_A(r)\) represent the present value of assets and \(V_L(r)\) represent the present value of liabilities. The difference between these values is known as the surplus: 
+Let $V_A(r)$ and $V_L(r)$ represent the present values of assets and liabilities respectively. The surplus is:
+
 $$S(r)=V_A(r)-V_L(r)$$
 
-A positive surplus means that assets exceed liabilities, while a negative surplus indicates a funding shortfall. Redington immunisation involves three conditions. 
+A positive surplus means that assets exceed liabilities, while a negative surplus indicates a funding shortfall. 
 
-The first condition requires the present value of assets to equal the present value of liabilities at the current interest rate \(r_0\), zero-order immunisation: 
+#### Conditions for Redington immunisation
 
-$$V_A(r_0)=V_L(r_0)$$
+| Condition | Requirement | Purpose |
+|---|---|---|
+| Zero-order | Equal present values | Ensures the liabilities are fully funded initially. |
+| First-order | Equal effective durations | Matches interest rate sensitivity at the initial rate. |
+| Convexity | Asset convexity exceeds liability convexity | Establishes a local minimum of the surplus function. |
 
-So, \[S(r_0)=0\], this ensures that the organisation currently has enough assets to cover its liabilities. However, it does not guarantee that the organisation will remain fully funded if interest rates change.
-
-The second condition requires the effective durations of assets and liabilities to be equal, in addition to satisfying zero-order immunisation, first-order immunisation: 
-
-$$\nu_A=\nu_L$$
-
-Since effective duration measures interest rate sensitivity, matching effective durations ensures that assets and liabilities respond approximately equally to small changes in interest rates. Mathematically, when present values are equal, 
-\[V_A'(r_0)=V_L'(r_0)\]. \[S'(r_0)=0\], removes first-order effect of interest rate changes on surplus. 
-
-The final condition considers the convexities of assets and liabilities: 
-
-$$c_A\geq c_L$$
-
-When asset convexity is strictly greater than liability convexity, the value of assets remains above the value of liabilities following sufficiently small increases or decreases in interest rates.
+CHART - EXCEL
 
 ### 3.5 Immunisation in practice
 
@@ -185,6 +177,10 @@ Second derivative:
 $$V''(r)=\sum_{i=1}^{n}t_i(t_i+1)C_i\beta^{t_i+2}$$
 
 ## My example
+
+Immunising a future pension liability
+
+
 
 ### Exercise 3.2 
 

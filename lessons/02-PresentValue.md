@@ -53,10 +53,10 @@ The present value formula must account for how frequently interest is compounded
 
 | Compounding method | Discount factor $D(t)$ | Present value $PV$ |
 | :--- | :---: | :---: |
-| Annual compounding | $$(1+r)^{-t}$$ | $$FV(1+r)^{-t}$$ |
-| Compounding $m$ times per year | $$(1+\frac{r}{m})^{-mt}$$ | $$FV(1+\frac{r}{m})^{-mt}$$ |
-| Continuous compounding | $$e^{-rt}$$ | $$FV e^{-rt}$$ |
-| Variable instantaneous interest rate | $$e^{-\int_0^t r(u)\,du}$$ | $$FV e^{-\int_0^t r(u)\,du}$$ |
+| Annual compounding | $(1+r)^{-t}$ | $FV(1+r)^{-t}$ |
+| Compounding $m$ times per year | $(1+\frac{r}{m})^{-mt}$ | $FV(1+\frac{r}{m})^{-mt}$ |
+| Continuous compounding | $e^{-rt}$ | $FV e^{-rt}$ |
+| Variable instantaneous rate | $e^{-\int_0^t r(u)du}$ | $FV e^{-\int_0^t r(u)du}$ |
 
 Remark: For discrete compounding, $r$ represents the quoted nominal annual interest rate when interest is compounded $m$ times per year. For continuous compounding, $r$ represents the continuously compounded annual interest rate.
 

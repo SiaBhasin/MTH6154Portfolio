@@ -1,4 +1,4 @@
-# Financial Mathematics I: my study portfolio
+# Financial Mathematics I: My Study Portfolio
 
 Sia Bhasin, Queen Mary University of London, 2026–27.
 

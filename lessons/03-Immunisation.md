@@ -18,6 +18,8 @@ For cash flows $C_i$ at times $t_i$, the present value is:
 
 $$V(r)=\sum_{i=1}^{m}C_iD(t_i;r)$$
 
+where $D(t_i;r)$ is the discount factor associated with payment time $t_i$ and interest rate $r$.
+
 Under continuous compounding: 
 
 $$V(r)=\sum_{i=1}^{m}C_ie^{-rt_i}$$
@@ -28,15 +30,13 @@ $$V'(r)=-\sum_{i=1}^{m}t_iC_ie^{-rt_i}$$
 
 For positive future cash flows, $V'(r)<0$. Therefore, present value decreases as the interest rate increases.
 
-GRAPH - EXCEL
-
 #### Immunisation and hedging
 
 Even when the present value of assets equals the present value of liabilities, this does not necessarily mean that an organisation is protected against financial risk.
 
 Suppose a pension fund has assets and liabilities worth £100,000 each. Following an interest rate change, the value of its assets falls to £90,000, while its liabilities fall to £95,000. The pension fund now faces a funding shortfall of £5,000.
 
-Even when the present value of assets equals the present value of liabilities, this does not necessarily mean that an organisation is protected against financial risk.
+Immunisation aims to reduce this risk by selecting assets whose present values respond to interest rate changes in a similar way to liabilities. It is a form of hedging because it reduces exposure to financial risk rather than attempting to predict future interest rate movements.
 
 ### 3.2 Duration and effective duration 
 
@@ -58,7 +58,7 @@ $$\nu=-\frac{V'(r)}{V(r)}$$
 Dividing the derivative by the present value expresses the sensitivity relative to the original investment value. The negative sign ensures that effective duration is positive for positive future cash flows. A higher effective duration indicates a greater proportional change in present value for a given change in the interest rate.
 
 #### Relationship between duration and effective duration
-Although duration and effective duration measure different things, they are mathematically related through compounding:
+Duration measures the weighted average timing of cash flows, while effective duration measures the relative sensitivity of present value to interest rate changes. The relationship between the two depends on compounding:
 
 Continuous compounding
 
@@ -92,15 +92,21 @@ Substituting and simplifying gives:
 
 $$V(r+\epsilon)\approx V(r)(1-\nu\epsilon)$$
 
-This formula allows us to estimate the new present value without recalculating the entire cash-flow stream.
+The approximate proportional change in present value is:
+
+$$\frac{V(r+\epsilon)-V(r)}{V(r)}\approx-\nu\epsilon$$
+
+For example, an investment with an effective duration of 5 years would experience an approximate 5% decrease in present value following a one percentage point increase in the interest rate.
 
 ### 3.3 Convexity 
 
-Effective duration provides a linear approximation of the relationship between present value and interest rates. However, the actual relationship is curved, meaning that the approximation becomes less accurate as the interest rate change increases. Convexity measures the curvature of the present value function and accounts for changes in its slope. It helps to obtain a more accurate estimate of present value following an interest rate change.
+Effective duration provides a linear approximation of the relationship between present value and interest rates. However, the actual relationship is curved, meaning that the approximation becomes less accurate as the interest rate change increases. Convexity measures the curvature of the present value function and accounts for changes in its slope:
 
 $$c=\frac{V''(r)}{V(r)}$$
 
 Where \(V''(r)\) is the second derivative of present value with respect to the interest rate.
+
+For positive future cash flows, convexity is positive. This means that a decrease in interest rates increases present value by more than an equivalent increase in interest rates reduces it.
 
 For continuously compounded interest:
 
@@ -110,7 +116,7 @@ Substituting into the convexity formula:
 
 $$c=\frac{\sum_{i=1}^{m}t_i^2C_ie^{-rt_i}}{\sum_{i=1}^{m}C_ie^{-rt_i}}$$
 
-Under continuous compounding, convexity can therefore be interpreted as the present value weighted average of the squared payment times.
+Under continuous compounding, convexity is the present value weighted average of the squared payment times.
 
 #### Second-order approximation of present value
 
@@ -124,7 +130,9 @@ $$V(r+\epsilon)\approx V(r)(1-\nu\epsilon+\frac{1}{2}c\epsilon^2)$$
 
 The first-order term accounts for the effect of effective duration, while the second-order term accounts for convexity. Including convexity provides a more accurate approximation of present value for small interest rate changes.
 
-CHART - EXCEL
+CHART - EXCEL PV + Taylor
+
+The second-order approximation is closer to the exact present value because it accounts for the curvature of the present value function, whereas the first-order approximation only accounts for its slope.
 
 ### 3.4 Redington immunisation 
 
@@ -138,6 +146,48 @@ A positive surplus means that assets exceed liabilities, while a negative surplu
 
 #### Conditions for Redington immunisation
 
+Let $r_0$ represent the current interest rate.
+
+**Condition 1: Zero-order immunisation**
+
+The present value of assets must equal the present value of liabilities:
+
+$$V_A(r_0)=V_L(r_0)$$
+
+Therefore:
+
+$$S(r_0)=0$$
+
+**Condition 2: First-order immunisation**
+
+The effective durations of assets and liabilities must be equal at the current interest rate:
+
+$$\nu_A=\nu_L$$
+
+Since the present values are equal:
+
+$$V_A'(r_0)=V_L'(r_0)$$
+
+Therefore:
+
+$$S'(r_0)=0$$
+
+**Condition 3: Convexity**
+
+Asset convexity must be strictly greater than liability convexity at the current interest rate:
+
+$$c_A>c_L$$
+
+Since the present values are equal:
+
+$$V_A''(r_0)>V_L''(r_0)$$
+
+Therefore:
+
+$$S''(r_0)>0$$
+
+These conditions ensure that the surplus has a strict local minimum of zero at the current interest rate and that the present value of assets exceeds that of liabilities after small increases or decreases in interest rates.
+
 | Condition | Requirement | Purpose |
 |---|---|---|
 | Zero-order | Equal present values | Ensures the liabilities are fully funded initially. |
@@ -148,9 +198,9 @@ CHART - EXCEL
 
 ### 3.5 Immunisation in practice
 
-Using zero-coupon bonds
+#### Using zero-coupon bonds
 
-Financial institutions such as pension funds and insurance companies can use zero-coupon bonds to immunise their liabilities. A zero-coupon bond is a financial asset that does not make regular interest payments. Instead, it provides a single payment at a specified maturity date. Since there is only one payment, its duration is equal to its maturity. For a zero-coupon bond paying \(C\) after \(T\) years under continuous compounding:
+A zero-coupon bond makes a single payment at maturity without making regular interest payments. Since there is only one payment, its duration equals its maturity. For a zero-coupon bond paying $C$ after $T$ years under continuous compounding:
 
 $$V(r)=Ce^{-rT}$$
 
@@ -158,33 +208,238 @@ $$\tau=\nu=T$$
 
 $$c=T^2$$
 
-They are useful for constructing portfolios with specific durations and convexities.
+Combining zero-coupon bonds with different maturities allows an institution to construct an asset portfolio with a required present value, duration and convexity.
 
-Immunisation under annual compounding
+#### Immunisation under annual compounding
 
 When interest is compounded annually, we can simplify the calculations by introducing the discount factor:
 
 $$\beta=\frac{1}{1+r}$$
 
-So the present value is: $$V(r)=\sum_{i=1}^{n}C_i\beta^{t_i}$$
+So the present value is: 
+
+$$V(r)=\sum_{i=1}^{m}C_i\beta^{t_i}$$
 
 First derivative: 
 
-$$V'(r)=-\sum_{i=1}^{n}t_iC_i\beta^{t_i+1}$$
+$$V'(r)=-\sum_{i=1}^{m}t_iC_i\beta^{t_i+1}$$
 
 Second derivative: 
 
-$$V''(r)=\sum_{i=1}^{n}t_i(t_i+1)C_i\beta^{t_i+2}$$
+$$V''(r)=\sum_{i=1}^{m}t_i(t_i+1)C_i\beta^{t_i+2}$$
 
 ## My example
 
 Immunising a future pension liability
 
-
+A pension fund is required to make a payment of £100,000 in five years. To meet this liability, the fund can invest in two zero-coupon bonds maturing in two and eight years. The current annual interest rate is 4%, compounded annually.
+
+(a) Calculate the present value, duration, effective duration and convexity of the liability.
+
+ - Present Value
+   
+   Since interest is compounded annually:
+
+   $$V_L=\frac{100000}{(1.04)^5}$$
+
+   $$V_L\=82192.71$$
+
+   The present value of the liability is £82,192.71.
+
+- Duration
+
+  Since the liability consists of a single payment occurring in five years:
+
+  $$\tau_L=5$$
+
+- Effective duration
+
+  $$\nu_L=\frac{\tau_L}{1+r}$$
+
+  $$\nu_L=\frac{5}{1.04}$$
+
+  $$\nu_L\=4.8077$$
+
+- Convexity
+
+  $$c_L=\frac{T(T+1)}{(1+r)^2}$$
+
+  $$c_L=\frac{5(6)}{(1.04)^2}$$
+
+  $$c_L\=27.7367$$
+
+(b) Determine the maturity payments required from each bond to achieve first-order immunisation.
+
+Let $P$ and $Q$ represent the maturity payments of the two year and eight year zero-coupon bonds respectively.
+
+Condition 1: Matching present values
+
+The present value of the asset portfolio is:
+
+$$V_A=\frac{P}{(1.04)^2}+\frac{Q}{(1.04)^8}$$
+
+For zero-order immunisation:
+
+$$V_A=V_L$$
+
+Therefore:
+
+$$\frac{P}{(1.04)^2}+\frac{Q}{(1.04)^8}=\frac{100000}{(1.04)^5}$$
+
+Let $X$ and $Y$ represent the present values of the two bonds:
+
+$$X=\frac{P}{(1.04)^2}$$
+
+$$Y=\frac{Q}{(1.04)^8}$$
+
+$$X+Y=V_L$$
+
+Condition 2: Matching effective durations
+
+Since assets and liabilities use the same compounding method, matching their durations also matches their effective durations.
+
+The duration of the asset portfolio is:
+
+$$\tau_A=\frac{2X+8Y}{X+Y}$$
+
+For first-order immunisation:
+
+$$\tau_A=\tau_L$$
+
+$$\frac{2X+8Y}{X+Y}=5$$
+
+Rearranging:
+
+$$2X+8Y=5X+5Y$$
+
+$$3Y=3X$$
+
+$$X=Y$$
+
+Substituting into the present value equation:
+
+$$X+Y=V_L$$
+
+$$X=Y=\frac{V_L}{2}$$
+
+$$X=Y\approx41096.36$$
+
+The fund must allocate 50% of the initial investment to each bond.
+
+Calculating the maturity payments
+
+For the two year bond:
+
+$$P=X(1.04)^2$$
+
+$$P\approx44449.82$$
+
+For the eight year bond:
+
+$$Q=Y(1.04)^8$$
+
+$$Q=56243.20$$
+
+The fund has to purchase zero-coupon bonds with maturity payments of £44,449.82 and £56,243.20 respectively.
+
+The effective duration of the asset portfolio is:
+
+$$\nu_A=\frac{5}{1.04}$$
+
+$$\nu_A\=4.8077$$
+
+Since the present values and effective durations are equal, first-order immunisation is achieved
+
+(c) Determine whether the resulting portfolio achieves Redington immunisation.
+
+The final condition requires asset convexity to exceed liability convexity.
+
+Under annual compounding, asset convexity is:
+
+$$c_A=\frac{\frac{2(3)P}{(1.04)^4}+\frac{8(9)Q}{(1.04)^{10}}}{V_A}$$
+
+Using the present values of the individual bonds:
+
+$$c_A=\frac{2(3)X+8(9)Y}{(1.04)^2(X+Y)}$$
+
+Since both bonds have equal present-value weights:
+
+$$c_A=\frac{0.5(2)(3)+0.5(8)(9)}{(1.04)^2}$$
+
+$$c_A\approx36.0577$$
+
+Comparing asset and liability convexities:
+
+$$36.0577>27.7367$$
+
+$$c_A>c_L$$
+
+| Measure | Assets | Liability |
+|---|---:|---:|
+| Present value | £82,192.71 | £82,192.71 |
+| Duration | 5.0000 | 5.0000 |
+| Effective duration | 4.8077 | 4.8077 |
+| Convexity | 36.0577 | 27.7367 |
+
+All three Redington immunisation conditions are satisfied:
+
+- The present values of assets and liabilities are equal.
+- The effective durations of assets and liabilities are equal.
+- Asset convexity exceeds liability convexity.
+
+The portfolio achieves Redington immunisation.
+
+(d) Calculate the surplus if the interest rate increases to 5% or decreases to 3%, and interpret the results.
+
+Bond maturity payments remain fixed while the interest rate changes.
+
+- Interest rate increases to 5%
+
+  The new present value of assets is:
+
+  $$V_A(0.05)=\frac{P}{(1.05)^2}+\frac{Q}{(1.05)^8}$$
+
+  $$V_A(0.05)\approx78384.91$$
+
+  The new present value of the liability is:
+
+  $$V_L(0.05)=\frac{100000}{(1.05)^5}$$
+
+  $$V_L(0.05)\approx78352.62$$
+
+  The surplus is:
+
+  $$S(0.05)=V_A(0.05)-V_L(0.05)$$
+
+  $$S(0.05)\approx32.29$$
+
+- Interest rate decreases to 3%
+
+  The new present value of assets is:
+
+  $$V_A(0.03)=\frac{P}{(1.03)^2}+\frac{Q}{(1.03)^8}$$
+
+  $$V_A(0.03)\approx86297.12$$
+
+  The new present value of the liability is:
+
+  $$V_L(0.03)=\frac{100000}{(1.03)^5}$$
+
+  $$V_L(0.03)\approx86260.88$$
+
+  The surplus is:
+
+  $$S(0.03)=V_A(0.03)-V_L(0.03)$$
+
+  $$S(0.03)\approx36.24$$
+
+Although changes in interest rates affect the present values of both assets and liabilities, the fund maintains a positive surplus under both interest rate changes. Matching present values and effective durations removes the initial funding gap and first-order interest rate sensitivity of the surplus. The greater convexity of assets provides protection against small changes in interest rates.
+
+EXCEL CHART - Interest Rate Sensitivity of the Immunised Surplus
 
 ### Exercise 3.2 
 
-## Question ##
+**Question**
 
 Suppose the nominal interest rate is 4% and is continuously compounded. Compute the present value, duration, effective duration and convexity of the following cash-flow streams.
 
@@ -192,7 +447,7 @@ Suppose the nominal interest rate is 4% and is continuously compounded. Compute 
 
 (b) A liability that requires you to pay £1,500 at the end of years 3 and 4.
 
-## Answer ##
+**Solution**
 
 (a) An investment that pays you £1,000 at the end of year 2 and £500 at the end of year 3.
 
@@ -200,9 +455,9 @@ Present value
 
 Using the continuous compounding discount formula:
 
-$$V(r)=1000e^{-0.04(2)}+500e^{-0.04(3)}$$
+$$V_A=1000e^{-0.04(2)}+500e^{-0.04(3)}$$
 
-$$V(r)\approx1366.58$$
+$$V_A\approx1366.58$$
 
 The present value is approximately £1,366.58.
 
@@ -230,9 +485,10 @@ $$c\approx5.6225$$
 
 (b) A liability that requires you to pay £1,500 at the end of years 3 and 4.
 
-We treat the liability payments as positive amounts when calculating their present value, duration and convexity.
+Treat the liability payments as positive amounts when calculating their present value, duration and convexity.
 
 Present value 
+
 $$V(r)=1500e^{-0.04(3)}+1500e^{-0.04(4)}$$
 
 $$V(r)\approx2608.60$$
@@ -257,11 +513,11 @@ $$c=\frac{3^2(1500)e^{-0.12}+4^2(1500)e^{-0.16}}{2608.59634}$$
 
 $$c\approx12.4300$$
 
-The liability has a higher effective duration and convexity than the investment. Its present value is therefore more sensitive to small changes in interest rates.
+The liability has a higher effective duration and convexity than the investment. Its present value is more sensitive to small changes in interest rates.
 
 ### Exercise 3.3
 
-## Question ##
+**Question**
 
 A pension fund has liabilities of £20 million due in 10 years' time and £40 million due in 15 years' time. Its assets consist of 25-year zero-coupon bonds paying £P million at maturity and £Q million held in the bank. Suppose the interest rate is 7% and is continuously compounded.
 
@@ -269,11 +525,12 @@ A pension fund has liabilities of £20 million due in 10 years' time and £40 mi
 
 (b) By calculating convexities, decide whether these values of $P$ and $Q$ also achieve Redington immunisation.
 
-## Answer ##
+**Solution**
 
 All monetary values are expressed in millions of pounds.
 
 (a) PV of liabilities: 
+
 $$V_L=20e^{-0.07(10)}+40e^{-0.07(15)}$$
 
 $$V_L=20e^{-0.7}+40e^{-1.05}$$
@@ -281,19 +538,20 @@ $$V_L=20e^{-0.7}+40e^{-1.05}$$
 $$V_L\approx23.9292$$
 
 PV of assets:
-The money held in the bank is available today and so does not need to be discounted.
 
 $$V_A=Pe^{-0.07(25)}+Q$$
 
 $$V_A=Pe^{-1.75}+Q$$
 
-For zero-order immunisation, $$V_A=V_L$$
+For zero-order immunisation:
 
-$$Pe^{-1.75}+Q=23.9292$$
+$$V_A=V_L$$
+
+$$Pe^{-1.75}+Q=V_L$$
 
 Duration of liabilities:
 
-$$\tau_L=\frac{10(20)e^{-0.7}+15(40)e^{-1.05}}{23.929216}$$
+$$\tau_L=\frac{10(20)e^{-0.7}+15(40)e^{-1.05}}{V_L}$$
 
 $$\tau_L\approx12.9248$$
 
@@ -301,49 +559,61 @@ Duration of assets:
 
 The money held in the bank has a payment time of zero.
 
-$$\tau_A=\frac{25Pe^{-1.75}+0Q}{23.929216}$$
+$$\tau_A=\frac{25Pe^{-1.75}+0Q}{V_A}$$
 
-$$\tau_A=\frac{25Pe^{-1.75}}{23.929216}$$
+Since zero-order immunisation requires $V_A=V_L$:
 
-Since interest is compounded continuously, duration and effective duration are equal.
+$$\tau_A=\frac{25Pe^{-1.75}}{V_L}$$
+
+As interest is compounded continuously, duration and effective duration are equal.
 
 For first-order immunisation:
 
 $$\tau_A=\tau_L$$
 
-$$\frac{25Pe^{-1.75}}{23.929216}\approx12.924774$$
+$$\frac{25Pe^{-1.75}}{V_L}=\tau_L$$
 
-Rearranging to calculate $P$:
+Calculating P
 
-$$P=\frac{23.929216(12.924774)}{25e^{-1.75}}$$
+Rearranging:
+
+$$P=\frac{V_L\tau_L}{25e^{-1.75}}$$
+
+Substituting the calculated values:
 
 $$P\approx71.1913$$
 
 Calculating Q
 
-Substituting into the present value equation:
+From the present value equation:
 
-$$Pe^{-1.75}+Q=23.929216$$
+$$Pe^{-1.75}+Q=V_L$$
 
-$$Q=23.929216-71.191274e^{-1.75}$$
+Rearranging:
+
+$$Q=V_L-Pe^{-1.75}$$
 
 $$Q\approx11.5580$$
 
-Therefore, first-order immunisation is achieved by holding zero-coupon bonds with a maturity payment of approximately £71.19 million and approximately £11.56 million in the bank.
+First-order immunisation is achieved by holding zero-coupon bonds with a maturity payment of approximately £71.19 million and £11.56 million in the bank.
 
-(b) Convexity of liabilities
+(b) The final condition requires asset convexity to exceed liability convexity.
 
-$$c_L=\frac{10^2(20)e^{-0.7}+15^2(40)e^{-1.05}}{23.929216}$$
+Convexity of liabilities
+
+$$c_L=\frac{10^2(20)e^{-0.7}+15^2(40)e^{-1.05}}{V_L}$$
 
 $$c_L\approx173.1194$$
 
 Convexity of assets
 
-$$c_A=\frac{25^2Pe^{-1.75}+0^2Q}{23.929216}$$
+$$c_A=\frac{25^2Pe^{-1.75}+0^2Q}{V_A}$$
 
-Substituting the value of $P$:
+Since $V_A=V_L$:
 
-$$c_A=\frac{25^2(71.191274)e^{-1.75}}{23.929216}$$
+$$c_A=\frac{25^2Pe^{-1.75}}{V_L}$$
+
+Substituting the calculated values:
 
 $$c_A\approx323.1194$$
 
@@ -353,7 +623,11 @@ $$323.1194>173.1194$$
 
 $$c_A>c_L$$
 
-Conclusion: 
+| Measure | Assets | Liabilities |
+|---|---:|---:|
+| Present value (£m) | 23.9292 | 23.9292 |
+| Duration | 12.9248 | 12.9248 |
+| Effective duration | 12.9248 | 12.9248 |
 
 All three conditions are satisfied:
 
@@ -361,7 +635,7 @@ All three conditions are satisfied:
 - The effective durations of assets and liabilities are equal.
 - The convexity of assets is greater than the convexity of liabilities.
 
-Therefore, the pension fund achieves Redington immunisation and is protected against sufficiently small changes in interest rates under the assumed interest rate model.
+Therefore, the pension fund achieves Redington immunisation and is protected against small changes in interest rates.
 
 ## Spreadsheet
 

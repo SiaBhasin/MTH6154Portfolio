@@ -3,62 +3,61 @@
 [Back to contents](../README.md)
 
 ## Summary
-This lesson explores how equities and financial derivatives are traded and valued. Unlike bonds, shares do not provide guaranteed future payments and sp investors face uncertainty about their returns. Derivatives allow investors to manage this uncertainty or speculate on future changes in asset prices.
+This lesson explores valuation of equities and financial derivatives. Unlike bonds, shares do not provide guaranteed future payments, making investment returns uncertain. Derivatives allow investors to manage this uncertainty or speculate on future changes in asset prices. Their valuation relies on the principle of no-arbitrage and risk-neutral pricing.
 
 ### 6.1 Shares and derivatives
 
-What is a share?
+#### Shares
 
-A share, also known as an equity, represents partial ownership of a company. When someone buys a share, they may earn a return in two ways:
-- Capital gains: selling the share at a higher price than they originally paid.
-- Dividends: payments made to shareholders from the company's profits or reserves.
+A share, also known as an equity, represents partial ownership of a company. Investors may earn returns through capital gains and dividend payments.
 
-The market capitalisation of a company is the total market value of its outstanding shares.
+The market capitalisation of a company is the total market value of its outstanding shares:
 
-$$\\text{Market capitalisation}=\text{Share price}\times\text{Number of outstanding shares}\$$
+$$\text{Market capitalisation}=\text{Share price}\times\text{Number of outstanding shares}$$
 
-What is a derivative?
+#### Derivatives
 
-A derivative is a financial contract whose value depends on another asset, known as the underlying asset. For example, the value of an option on a share depends on the price of that share.
+A derivative is a financial contract whose value depends on an underlying asset, such as a share.
 
 Derivatives can be used for:
-- Hedging: reducing exposure to financial risk, for example protecting against a fall in the value of an investment.
-- Speculation: taking on risk in the hope of making a profit from changes in market prices.
 
-In this topic, we assume a frictionless market, meaning that there are no transaction costs, investors can borrow and lend at the risk free rate and short selling is possible. Short selling involves borrowing a share, selling it and buying it back later to return it. We also assume that shares do not pay dividends unless otherwise stated.
+- Hedging: Reducing exposure to financial risk.
+- Speculation: Taking on risk to profit from anticipated price movements.
+
+Throughout this lesson, we assume a frictionless market with no transaction costs, borrowing and lending at the risk-free rate, and unrestricted short selling. Shares are assumed not to pay dividends unless otherwise stated.
 
 ### 6.2 Forward contracts
 
-What is a forward contract?
-A forward contract is an agreement between two parties to buy or sell an asset at a specified future date for a price agreed today.
-- Long position: the buyer agrees to purchase the asset.
-- Short position: the seller agrees to deliver the asset.
+A forward contract is an agreement to buy or sell an asset at a predetermined price on a specified future date.
 
-Long and short forward payoffs
+- The long position agrees to purchase the asset.
+- The short position agrees to sell the asset.
 
-Suppose an investor agrees today to buy a share for £100 in one year's time. If the share is worth £120 after one year, the investor can purchase it for £100, giving a payoff of £20. However, if the share is worth £80, they must still pay £100, giving a payoff of -£20.
+Let $S(T)$ denote the share price at maturity and $F$ the agreed delivery price.
 
-The payoff of a long forward contract is:
+The payoffs at maturity are:
 
-$$\\text{Long forward payoff}=S(T)-F\$$
+$$\text{Long forward payoff}=S(T)-F$$
 
-The seller of the forward has the opposite payoff to the buyer. The payoff of a short forward contract is:
+$$\text{Short forward payoff}=F-S(T)$$
 
-$$\\text{Short forward payoff}=F-S(T)\$$
+Both parties are obliged to fulfil the contract, regardless of the share price at maturity.
 
-where $S(T)$ is the price of the share at maturity, $T$, and $F$ is the agreed forward price.
+#### Fair forward price
 
-Calculating a fair forward price
+An arbitrage opportunity allows an investor to make a possible profit without making a net initial investment or risking a loss. Under the no-arbitrage principle, portfolios producing identical future cash flows must have the same value today.
 
-An arbitrage opportunity is a strategy that requires no net initial investment, cannot produce a loss and has a chance of producing a positive profit. Under the no-arbitrage principle, two strategies that produce the same future cash flows should have the same value today.
+An investor can obtain a share at time $T$ by either purchasing it today or entering a forward contract and investing the present value of the delivery price.
 
-An investor could either buy the share today for $S(0)$, or enter a forward contract and invest enough money today to pay $F$ at maturity. Both strategies give the investor the same share at time $T$. Buying today costs $S(0)$, whereas funding the future forward payment costs the present value of $F$, which is $FD(T)$.
+Equating their initial costs:
 
 $$S(0)=FD(T)$$
 
+Fair forward price is:
+
 $$F=\frac{S(0)}{D(T)}$$
 
-$$D(T)=e^{-rT}$$
+Under a constant continuously compounded risk-free interest rate $r$:
 
 $$F=S(0)e^{rT}$$
 
@@ -66,36 +65,120 @@ The forward price accounts for the cost of buying the share today and financing 
 
 ### 6.3 Options and their payoffs
 
-What is an option?
-Unlike a forward contract, an option gives the buyer the right, but not the obligation, to buy or sell an asset at a predetermined price, known as the strike price ($K$). The buyer pays a premium for this flexibility.
+An option gives the buyer the right, but not the obligation, to buy or sell an asset at a predetermined price, known as the strike price $K$. The buyer pays a premium for this flexibility.
 
-Call and put options
+#### Call options
 
-Payoff vs profit
+A call option gives its holder the right to purchase the underlying asset. It is profitable to exercise at maturity when $S(T)>K$.
 
-European and American options
+$$\text{Call payoff}=\max(S(T)-K,0)$$
+
+#### Put options
+
+A put option gives its holder the right to sell the underlying asset. It is profitable to exercise at maturity when $S(T)<K$.
+
+$$\text{Put payoff}=\max(K-S(T),0)$$
+
+The writer of an option receives the premium and has the opposite payoff to the holder.
+
+#### Payoff and profit
+
+The payoff is the amount received at maturity, whereas profit also accounts for the premium paid.
+
+Let $C(0)$ and $P(0)$ denote the initial call and put premiums respectively.
+
+Ignoring the time value of the premium:
+
+$$\text{Call profit}=\max(S(T)-K,0)-C(0)$$
+
+$$\text{Put profit}=\max(K-S(T),0)-P(0)$$
+
+#### European and American options
+
+A European option can only be exercised at maturity, whereas an American option can be exercised at any time up to and including maturity.
 
 ### 6.4 Put-call parity
 
-What is put-call parity?
+Put-call parity establishes a no-arbitrage relationship between European call and put options with the same underlying asset, strike price and maturity.
 
-Deriving put-call parity
+Consider two portfolios:
+
+- Portfolio A: A European call option and a risk-free investment paying $K$ at maturity.
+- Portfolio B: A European put option and one share.
+
+| Portfolio component | If the share price is below the strike | If the share price is at or above the strike |
+|---|---:|---:|
+| Call option | 0 | S(T) - K |
+| Risk-free investment | K | K |
+| **Portfolio A** | **K** | **S(T)** |
+| | | |
+| Put option | K - S(T) | 0 |
+| Share | S(T) | S(T) |
+| **Portfolio B** | **K** | **S(T)** |
+
+At maturity, both portfolios have a value of:
+
+$$\max(S(T),K)$$
+
+Since their future payoffs are identical, their initial values must also be equal:
+
+$$C(0)+KD(T)=P(0)+S(0)$$
+
+Rearranging:
+
+$$C(0)-P(0)=S(0)-KD(T)$$
+
+Under continuous compounding:
+
+$$C(0)-P(0)=S(0)-Ke^{-rT}$$
+
+Put-call parity allows the price of one option to be calculated from the price of the other and can be used to identify inconsistencies in option prices.
 
 ### 6.5 Risk-neutral probabilities and arbitrage
 
-Risk-neutral probabilities
+#### Risk-neutral probabilities
 
-The arbitrage theorem
+Risk-neutral probabilities are probabilities used for valuation under the no-arbitrage principle. They are not necessarily the actual probabilities of future market outcomes.
 
-Risk-neutral pricing of shares
+Under risk-neutral probabilities, the expected return on a non-dividend-paying share equals the risk-free rate.
+
+Denoting the risk-neutral probability measure by $Q$:
+
+$$S(0)=D(T)\mathbb{E}_Q(S(T))$$
+
+Under continuous compounding:
+
+$$\mathbb{E}_Q(S(T))=S(0)e^{rT}$$
+
+For a share with possible terminal prices $S_1,S_2,\ldots,S_n$ and corresponding risk-neutral probabilities $q_1,q_2,\ldots,q_n$:
+
+$$S(0)=D(T)\sum_{j=1}^{n}q_jS_j$$
+
+The probabilities must satisfy:
+
+$$\sum_{j=1}^{n}q_j=1$$
+
+A market is arbitrage-free if and only if an equivalent risk-neutral probability measure exists, allowing future payoffs to be valued at their risk-neutral expectation discounted at the risk-free rate.
 
 ### 6.6 Pricing European options
 
-Discounting expected payoffs
+The value of a European option is obtained by discounting its expected payoff under risk-neutral probabilities.
 
-Pricing using discrete outcomes
+For a European call:
 
-How the strike price affects option prices
+$$C(0)=D(T)\mathbb{E}_Q(\max(S(T)-K,0))$$
+
+For a European put:
+
+$$P(0)=D(T)\mathbb{E}_Q(\max(K-S(T),0))$$
+
+If the share price has a discrete set of possible outcomes, these become:
+
+$$C(0)=D(T)\sum_{j=1}^{n}q_j\max(S_j-K,0)$$
+
+$$P(0)=D(T)\sum_{j=1}^{n}q_j\max(K-S_j,0)$$
+
+Holding other assumptions constant, increasing the strike price reduces or leaves the value of a call option unchanged and increases or leaves the value of a put option unchanged. 
 
 ## My example
 
@@ -103,18 +186,18 @@ How the strike price affects option prices
 
 ### Exercise 6. 
 
-## Question ##
+**Question**
 
-## Answer ##
+**Solution**
 
 ### Exercise 6
 
-## Question ##
+**Question**
 
-## Answer ##
+**Solution**
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
+[06-EquitiesAndDerivatives.xlsx](../spreadsheets/06-EquitiesAndDerivatives.xlsx) what it
 does, which cells to change and what to look at.
 

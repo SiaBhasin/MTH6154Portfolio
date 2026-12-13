@@ -43,6 +43,10 @@ $$\text{Short forward payoff}=F-S(T)$$
 
 Both parties are obliged to fulfil the contract, regardless of the share price at maturity.
 
+The diagram shows how the payoffs of long and short forward positions respond to changes in the share price at maturity.
+
+![Long and Short Forward Payoffs](../images/06-ForwardPayoffs.png)
+
 #### Fair forward price
 
 An arbitrage opportunity allows an investor to make a possible profit without making a net initial investment or risking a loss. Under the no-arbitrage principle, portfolios producing identical future cash flows must have the same value today.
@@ -81,6 +85,8 @@ $$\text{Put payoff}=\max(K-S(T),0)$$
 
 The writer of an option receives the premium and has the opposite payoff to the holder.
 
+![European Call and Put Option Payoffs](../images/06-OptionPayoffs.png)
+
 #### Payoff and profit
 
 The payoff is the amount received at maturity, whereas profit also accounts for the premium paid.
@@ -92,6 +98,10 @@ Ignoring the time value of the premium:
 $$\text{Call profit}=\max(S(T)-K,0)-C(0)$$
 
 $$\text{Put profit}=\max(K-S(T),0)-P(0)$$
+
+Accounting for the cost of the option premium shifts the break-even prices away from the strike price.
+
+![European Option Profits and Break-Even Prices](../images/06-OptionProfits.png)
 
 #### European and American options
 
@@ -182,22 +192,182 @@ Holding other assumptions constant, increasing the strike price reduces or leave
 
 ## My example
 
+Valuation of equity derivatives using risk-neutral probabilities
+
+An investor is considering purchasing derivatives on a non-dividend-paying share currently trading at £100.
+
+The continuously compounded risk-free interest rate is 4% per annum. After one year, the share price is assumed to take one of two possible values: £80 or £130.
+
+European call and put options are available with a strike price of £105 and a maturity of one year.
+
+(a) Calculate the fair one-year forward price.
+
+The discount factor is:
+
+$$D(1)=e^{-0.04}=0.960789$$
+
+Using the no-arbitrage forward pricing formula:
+
+$$F=\frac{S(0)}{D(T)}$$
+
+$$F=100e^{0.04}$$
+
+$$F=£104.08$$
+
+The fair forward delivery price is higher than the current share price due to the cost of financing the share over the investment period.
+
+(b) Determine the risk-neutral probabilities associated with the two possible share prices.
+
+Let $q$ denote the risk-neutral probability of the share price increasing to £130. The probability associated with the lower share price is therefore $1-q$.
+
+Under risk-neutral valuation:
+
+$$S(0)=D(T)\mathbb{E}_Q(S(T))$$
+
+Therefore:
+
+$$100=e^{-0.04}(130q+80(1-q))$$
+
+Multiplying both sides by $e^{0.04}$:
+
+$$100e^{0.04}=130q+80-80q$$
+
+$$50q=100e^{0.04}-80$$
+
+$$q=\frac{100e^{0.04}-80}{50}$$
+
+$$q=0.481622$$
+
+$$1-q=0.518378$$
+
+The risk-neutral probability of the higher share price is 48.16%, while the probability of the lower share price is 51.84%.
+
+(c) Calculate the fair prices of the European call and put options.
+
+The option payoffs under each possible outcome are:
+
+| Terminal share price | Call payoff | Put payoff |
+|---:|---:|---:|
+| £80 | £0 | £25 |
+| £130 | £25 | £0 |
+
+**European call option**
+
+$$C(0)=D(T)\mathbb{E}_Q(\max(S(T)-K,0))$$
+
+$$C(0)=e^{-0.04}(0.481622\times25+0.518378\times0)$$
+
+$$C(0)=£11.57$$
+
+**European put option**
+
+$$P(0)=D(T)\mathbb{E}_Q(\max(K-S(T),0))$$
+
+$$P(0)=e^{-0.04}(0.481622\times0+0.518378\times25)$$
+
+$$P(0)=£12.45$$
+
+(d) Verify that put-call parity holds.
+
+Put-call parity requires:
+
+$$C(0)-P(0)=S(0)-Ke^{-rT}$$
+
+Using the calculated option prices:
+
+$$C(0)-P(0)=11.568422-12.451314$$
+
+$$C(0)-P(0)\approx-0.882891$$
+
+RHS:
+
+$$100-105e^{-0.04}\approx-0.882891$$
+
+Both sides are equal, confirming that the calculated option prices satisfy put-call parity.
+
 ## Solved exercises
 
-### Exercise 6. 
+### Exercise 6.3 
 
 **Question**
 
+Write down an expression of put-call parity if interest is continuously compounded.
+
 **Solution**
 
-### Exercise 6
+For European call and put options with the same strike price, maturity and non-dividend-paying underlying share, put-call parity states:
+
+$$C(0)+Ke^{-rT}=P(0)+S(0)$$
+
+Rearranging:
+
+$$C(0)-P(0)=S(0)-Ke^{-rT}$$
+
+where:
+
+- $C(0)$ is the current European call price.
+- $P(0)$ is the current European put price.
+- $S(0)$ is the current share price.
+- $K$ is the strike price.
+- $r$ is the continuously compounded risk-free interest rate.
+- $T$ is the time to maturity in years.
+
+This relationship follows from the no-arbitrage principle, since both portfolios produce identical payoffs at maturity.
+
+### Exercise 6.4
 
 **Question**
 
+A stock is currently trading at £12. European call and put options with a maturity of 10 years and a strike price of £30 are priced at £12.50 and £14.50 respectively.
+
+Assuming interest is continuously compounded, use put-call parity to deduce the interest rate.
+
 **Solution**
+
+The given information is:
+
+- Current share price: £12
+- Call price: £12.50
+- Put price: £14.50
+- Strike price: £30
+- Maturity: 10 years
+
+Under continuous compounding, put-call parity is:
+
+$$C(0)-P(0)=S(0)-Ke^{-rT}$$
+
+Substituting the given values:
+
+$$12.50-14.50=12-30e^{-10r}$$
+
+$$-2=12-30e^{-10r}$$
+
+Rearranging:
+
+$$30e^{-10r}=14$$
+
+$$e^{-10r}=\frac{14}{30}$$
+
+Taking natural logarithms:
+
+$$-10r=\ln(\frac{14}{30})$$
+
+$$r=-\frac{1}{10}\ln(\frac{14}{30})$$
+
+$$r=0.076214$$
+
+Therefore, the implied continuously compounded annual interest rate is approximately 7.62%.
 
 ## Spreadsheet
 
-[06-EquitiesAndDerivatives.xlsx](../spreadsheets/06-EquitiesAndDerivatives.xlsx) what it
-does, which cells to change and what to look at.
+[06-EquitiesAndDerivatives.xlsx](../spreadsheets/06-EquitiesAndDerivatives.xlsx) 
 
+- What it does: Calculates fair forward prices, risk-neutral probabilities and European option prices, verifies put-call parity and analyses derivative payoffs, profits and break-even prices.
+
+- Which cells to change: Adjust the blue cells C5:C10 in the Derivative Valuation worksheet to change the current share price, strike price, risk-free interest rate, maturity and possible terminal share prices.
+
+- What to look at: Find the calculated derivative prices, validation checks and break-even prices. Observe how changes in the market assumptions affect the payoff diagrams and option valuations.
+
+The strike price sensitivity analysis shows how European call and put option prices respond to changes in the strike price, holding all other assumptions constant.
+
+![Sensitivity of European Option Prices to Strike Price](../images/06-StrikeSensitivity.png)

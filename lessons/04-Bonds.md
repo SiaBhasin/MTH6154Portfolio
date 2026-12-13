@@ -164,7 +164,7 @@ When the redemption value differs from the face value or coupon payments occur m
 
 For a fixed set of positive future cash flows, bond prices and yields have an inverse relationship. As the yield increases, the present value of future payments decreases.
 
-CHART - EXCEL
+![Bond Price and Yield Relationship](../images/04-BondPriceYield.png)
 
 ### 4.5 Term structure of interest rates and spot rates
 
@@ -249,7 +249,9 @@ Investing from year $a$ to year $b$, and then from year $b$ to year $c$, must pr
 
 $$(1+f_{a,b})^{b-a}(1+f_{b,c})^{c-b}=(1+f_{a,c})^{c-a}$$
 
-Forward rates are determined by current spot rates under the no-arbitrage principle. They are not guaranteed predictions of future market interest rates.
+Forward rates are determined by current spot rates under the no-arbitrage principle. They are not guaranteed predictions of future market interest rates. The relationship between spot rates and implied forward rates can also be examined graphically using Bank of England market data.
+
+![UK Spot and Implied Forward Rates](../images/04-YieldCurve.png)
 
 ## My example
 
@@ -476,3 +478,7 @@ The spreadsheet applies the bond valuation methods covered in this lesson using 
 - Which cells to change: In the blue input cells C6:C10 in the Bond Valuation worksheet can change the face value, coupon rate, redemption percentage, interest rate shift and trial yield.
 
 - What to look at: Observe how changes in interest rates affect the theoretical bond price, yield to maturity and premium or discount classification. The Yield Analysis worksheet also shows the relationship between spot and implied forward rates.
+
+An additional feature of the spreadsheet is the interest rate sensitivity analysis, which examines the effect of parallel shifts in the original market spot curve.
+
+![Bond Price Sensitivity to Interest Rate Shocks](../images/04-InterestRateShocks.png)

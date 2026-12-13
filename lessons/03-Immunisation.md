@@ -130,9 +130,11 @@ $$V(r+\epsilon)\approx V(r)(1-\nu\epsilon+\frac{1}{2}c\epsilon^2)$$
 
 The first-order term accounts for the effect of effective duration, while the second-order term accounts for convexity. Including convexity provides a more accurate approximation of present value for small interest rate changes.
 
-CHART - EXCEL PV + Taylor
-
 The second-order approximation is closer to the exact present value because it accounts for the curvature of the present value function, whereas the first-order approximation only accounts for its slope.
+
+![Accuracy of Present Value Approximations](../images/03-ApproximationAccuracy.png)
+
+The second-order approximation produces a smaller absolute error because it accounts for convexity as well as effective duration. Both approximations are exact at the initial interest rate.
 
 ### 3.4 Redington immunisation 
 
@@ -186,6 +188,8 @@ Therefore:
 
 $$S''(r_0)>0$$
 
+![Redington Immunisation Surplus](../images/03-ImmunisedSurplus.png)
+
 These conditions ensure that the surplus has a strict local minimum of zero at the current interest rate and that the present value of assets exceeds that of liabilities after small increases or decreases in interest rates.
 
 | Condition | Requirement | Purpose |
@@ -193,8 +197,6 @@ These conditions ensure that the surplus has a strict local minimum of zero at t
 | Zero-order | Equal present values | Ensures the liabilities are fully funded initially. |
 | First-order | Equal effective durations | Matches interest rate sensitivity at the initial rate. |
 | Convexity | Asset convexity exceeds liability convexity | Establishes a local minimum of the surplus function. |
-
-CHART - EXCEL
 
 ### 3.5 Immunisation in practice
 
@@ -639,6 +641,21 @@ Therefore, the pension fund achieves Redington immunisation and is protected aga
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.xlsx)
+- What it does: Calculates present value, duration and convexity, compares Taylor approximations and constructs a portfolio that achieves Redington immunisation.
 
+- Which cells to change: Edit C5:C7 and B12:C15 on the Duration and Convexity worksheet, and C5:C10 on the Redington Immunisation worksheet.
+
+- What to look at: Compare approximation errors, review the Redington immunisation conditions and assess how the immunised and present value matched portfolios respond to interest rate changes.
+
+### Comparing immunisation with present value matching
+
+To demonstrate why matching present values alone is insufficient, the spreadsheet compares two portfolios:
+- A Redington-immunised portfolio consisting of two zero-coupon bonds.
+- A present value-matched portfolio that invests the entire initial liability value in the shorter-maturity bond.
+
+Both portfolios initially match the present value of the liability. However, only the immunised portfolio also matches its effective duration and satisfies the convexity condition.
+
+![Immunised vs Present Value-Matched Portfolios](../images/03-PortfolioComparison.png)
+
+When interest rates decrease, the present value-matched portfolio experiences a funding shortfall, whereas the immunised portfolio maintains a positive surplus. Although the former generates a larger surplus when interest rates increase, immunisation prioritises protection against interest rate risk rather than maximising gains from a particular rate change.

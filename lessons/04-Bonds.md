@@ -253,22 +253,111 @@ Forward rates are determined by current spot rates under the no-arbitrage princi
 
 ## My example
 
-Valuing a four-year coupon bond using the term structure of interest rates
+Valuing a bond using the UK government yield curve
+ 
+An investor is considering purchasing a hypothetical four-year government bond with a face value of £1,000. The bond pays annual coupons at a rate of 5% and is redeemable at par.
 
-An investor is considering purchasing a four-year corporate bond with a face value of £1,000. The bond pays annual coupons at a rate of 5% and is redeemable at par.
+Rather than assuming a constant interest rate across all maturities, the bond will be valued using the UK government nominal spot curve published by the Bank of England on 10 December 2026.
 
-The following prices are available for unit zero-coupon bonds:
-
-| Maturity (years) | Unit zero-coupon bond price |
+| Maturity (years) | Continuously compounded spot rate |
 |---:|---:|
-| 1 | £0.96 |
-| 2 | £0.91 |
-| 3 | £0.86 |
-| 4 | £0.81 |
+| 1 | 4.4814% |
+| 2 | 4.6638% |
+| 3 | 4.7145% |
+| 4 | 4.7409% |
 
-Assume all contractual payments are made with certainty and the market is frictionless.
+Source: [Bank of England Yield Curves](https://www.bankofengland.co.uk/statistics/yield-curves), UK nominal government spot curve, 10 December 2026.
 
-(a) Calculate the annual
+The interest rates are obtained from market data but the bond's characteristics are assumptions.
+
+(a) Determine the bond's annual coupon payment and cash flows.
+
+The annual coupon payment is:
+
+$$C=1000(0.05)=50$$
+
+The bondholder receives £50 at the end of each year. At maturity, the bondholder also receives the face value of £1,000.
+
+The final cash flow is therefore:
+
+$$CF_4=50+1000=1050$$
+
+(b) Calculate the effective annual spot rate and unit zero-coupon bond price for each maturity.
+
+Let $z_T$ denote the continuously compounded spot rate for maturity $T$.
+
+Effective annual spot rate:
+
+$$s_T=e^{z_T}-1$$
+
+The one-year effective spot rate is:
+
+$$s_1=e^{0.04481449}-1$$
+
+$$s_1=4.5834\%$$
+
+The price of a unit zero-coupon bond paying £1 at maturity is:
+
+$$D(T)=e^{-z_T T}$$
+
+For the one-year maturity:
+
+$$D(1)=e^{-0.04481449}=0.956175$$
+
+Repeating the calculations for each maturity gives:
+
+| Maturity (years) | Effective spot rate | Unit zero-coupon bond price |
+|---:|---:|---:|
+| 1 | 4.5834% | 0.956175 |
+| 2 | 4.7743% | 0.910941 |
+| 3 | 4.8274% | 0.868111 |
+| 4 | 4.8551% | 0.827259 |
+
+The price of a unit zero-coupon bond decreases with maturity because a payment received further in the future is discounted over a longer period.
+
+(c) Calculate the theoretical price of the coupon bond using the term structure of interest rates.
+
+Bond price:
+
+$$P=\sum_{t=1}^{T}CF_tD(t)$$
+
+Substituting the bond's cash flows:
+
+$$P=50D(1)+50D(2)+50D(3)+1050D(4)$$
+
+$$P=50(0.956175)+50(0.910941)+50(0.868111)+1050(0.827259)$$
+
+$$P=1005.38$$
+
+(d) Calculate the implied annual forward rate for an investment beginning in one year and ending in three years.
+
+Let the forward rate be denoted by $f_{1,3}$.
+
+Using zero-coupon bond prices:
+
+$$f_{1,3}=(\frac{D(1)}{D(3)})^{1/2}-1$$
+
+Substituting:
+
+$$f_{1,3}=(\frac{0.956175}{0.868111})^{1/2}-1$$
+
+$$f_{1,3}=4.9497\%$$
+
+The implied annual forward rate between years one and three is approximately 4.9497%.
+
+(e) Determine the bond's yield to maturity and explain whether the bond trades at a premium or discount at its theoretical price.
+
+Let $y$ denote the yield to maturity.
+
+$$1005.383444=\frac{50}{1+y}+\frac{50}{(1+y)^2}+\frac{50}{(1+y)^3}+\frac{1050}{(1+y)^4}$$
+
+$$y=4.8487\%$$
+
+The theoretical bond price exceeds its face value:
+
+$$1005.38>1000$$
+
+The bond would therefore trade at a premium if priced at this theoretical value. Its yield to maturity is below its 5% coupon rate, the investor pays more than the face value that will be repaid at maturity.
 
 ## Solved exercises
 
@@ -304,15 +393,15 @@ Substituting $T=1$ and $V_1=0.931$
 
 $$s_1=(0.931)^{-1}-1=\frac{1}{0.931}-1$$
 
-$$s_1\approx0.074114\approx7.41\%$$
+$$s_1\approx0.074114\approx7.4114\%$$
 
 3 year spot rate: 
 
 $$s_3=(0.785)^{-1/3}-1$$
 
-$$s_3\approx0.084035\approx8.40\%$$
+$$s_3\approx0.084035\approx8.4035\%$$
 
-The 1 year spot rate is approximately 7.41%, while the 3 year spot rate is approximately 8.40%.
+The 1 year spot rate is approximately 7.4114%, while the 3 year spot rate is approximately 8.4035%.
 
 (b) The forward rate applies to an investment beginning at the end of year 1 and ending at the end of year 3. So length of the forward investment period is $$3-1=2$$
 
@@ -324,9 +413,9 @@ Substituting:
 
 $$f_{1,3}=(\frac{0.931}{0.785})^{\frac{1}{3-1}}-1=(\frac{0.931}{0.785})^{1/2}-1$$
 
-$$f_{1,3}\approx0.089030\approx8.90\%$$
+$$f_{1,3}\approx0.089030\approx8.9030\%$$
 
-The 2 year forward rate is 8.90%, this is the effective annual rate agreed today for an investment beginning in 1 year and ending in 3 years' time.
+The implied effective annual forward rate for investing between years one and three is approximately 8.9030%. It exceeds both the one-year and three-year spot rates.
 
 ### Exercise 4.7 
 
@@ -360,7 +449,7 @@ $$C=\frac{500000(0.04)}{2}=10000$$
 
 The bond has a maturity of two years and pays semi-annual coupons, there are four coupon payments of £10,000. 
 
-Since, there is no redemption payment, the face value is not added to the final coupon.
+Since there is no redemption payment, the bond's face value is used only to calculate its coupon payments. No additional payment is made at maturity.
 
 Using the general bond valuation formula:
 
@@ -378,5 +467,12 @@ Therefore, the no-arbitrage price of the bond is £35,700.
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[04-Bonds.xlsx](../spreadsheets/04-Bonds.xlsx)
+
+The spreadsheet applies the bond valuation methods covered in this lesson using the UK government nominal spot curve published by the Bank of England on 10 December 2026.
+
+- What it does: Calculates theoretical bond prices, yield to maturity, zero-coupon bond prices and implied forward rates using market-derived interest rates.
+
+- Which cells to change: In the blue input cells C6:C10 in the Bond Valuation worksheet can change the face value, coupon rate, redemption percentage, interest rate shift and trial yield.
+
+- What to look at: Observe how changes in interest rates affect the theoretical bond price, yield to maturity and premium or discount classification. The Yield Analysis worksheet also shows the relationship between spot and implied forward rates.

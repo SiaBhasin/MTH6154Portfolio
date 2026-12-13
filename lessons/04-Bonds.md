@@ -4,38 +4,34 @@
 
 ## Summary
 
-In previous topics, looked at how interest rates affect the value of money over time and how investors can manage the risks caused by changes in interest rates.
+In previous lessons, we looked at how interest rates affect the value of money over time and how investors can manage the risks caused by changes in interest rates.
 
-This topic focuses on bonds and how they are valued. It also introduces the relationship between interest rates and the length of an investment, known as the term structure of interest rates.
+This lesson applies present value analysis and the no-arbitrage principle to the valuation of bonds. It also introduces bond yields, spot rates and forward rates, explaining how the term structure of interest rates affects the valuation of future cash flows.
 
 ### 4.1 Bonds and their characteristics
 
-What is a bond? 
+#### What is a bond? 
 
-A bond is a financial instrument, a type of loan made by an investor to a borrower, typically a government or company. When an investor buys a bond, they are lending money to the issuer. In return, the issuer agrees to make specified future payments, usually regular interest payments and a final repayment at maturity of the bonds. 
+A bond is a debt instrument through which an investor lends money to an issuer, typically a government or company. In return, the issuer agrees to make specified future payments, which may include regular coupons and a final repayment.
 
-Key bond terminology
-- Issue price: The price paid by an investor when the bond is first sold.
-- Face value: The original amount of the bond that is due to be repaid.
-- Maturity: The date when the bond reaches the end of its agreed term.
-- Coupon: The regular interest payment received by the investor.
-- Coupon rate: The annual interest payment expressed as a percentage of the bond's face value.
-- Redemption value: The amount the investor receives when the bond matures.
-- Zero-coupon bond: A bond that does not make regular interest payments. Instead, the investor receives one payment at maturity.
+#### Key bond terminology
+- **Issue price:** The price at which the bond is initially sold.
+- **Face value:** The nominal amount used to calculate coupon payments.
+- **Maturity:** The date on which the bond expires.
+- **Coupon:** A regular interest payment made to the bondholder.
+- **Coupon rate:** The annual coupon amount expressed as a percentage of face value.
+- **Redemption value:** The amount repaid at maturity.
+- **Zero-coupon bond:** A bond that makes no coupon payments and provides a single payment at maturity.
 
-Calculating coupon payments
+#### Calculating coupon payments
 
 The coupon payment depends on the bond's face value, annual coupon rate and how often interest is paid: 
 
 $$C=\frac{Pc}{m}$$
 
-Where:
-- $C$ is the coupon payment.
-- $P$ is the face value.
-- $c$ is the annual coupon rate.
-- $m$ is the number of coupon payments per year.
+Where $C$ is the coupon payment, $P$ is the face value, $c$ is the annual coupon rate and $m$ is the number of coupon payments per year.
 
-Redemption value 
+#### Redemption value 
 
 The redemption value is the amount paid to the investor when the bond reaches maturity:
 
@@ -51,51 +47,59 @@ There are three possible situations:
 
 ### 4.2 Present value of a bond
 
-Bond valuation 
+#### Bond valuation 
 
 A bond produces payments at different points in the future. To work out how much the bond is worth today, we need to calculate the present value of these payments. The value of a bond consists of two parts, the present value of all future coupon payments and the present value of the redemption payment. Each payment must be discounted because money received in the future is worth less than the same amount received today.
 
-Present value of a zero-coupon bond
+#### Present value of a zero-coupon bond
 
-A zero-coupon bond is one of the simplest bonds to value because it only makes one payment, at maturity. It pays £1 at maturity. Assuming an effective annual interest rate $r$, its present value is:
+A zero-coupon bond makes a single payment at maturity. For a bond with redemption payment $RP$, maturity $T$ and effective annual interest rate $r$:
 
-$$PV=\frac{1}{(1+r)^T}$$
+$$PV=\frac{RP}{(1+r)^T}$$
 
-Where $T$ represents the number of years until maturity.
+A unit zero-coupon bond pays £1 at maturity. Its present value is:
 
-Present value of a bond with annual coupons
+$$V_T=\frac{1}{(1+r)^T}=D(T)$$
+
+The price of a unit zero-coupon bond is equal to the discount factor for its maturity.
+
+#### Present value of a bond with annual coupons
 
 For a bond that pays annual coupons and has a redemption payment at maturity, the present value is:
 
 $$PV=\sum_{i=1}^{T}\frac{C}{(1+r)^i}+\frac{RP}{(1+r)^T}$$
 
-The first part of the formula calculates the present value of the coupon payments and the second part calculates the present value of the redemption payment.
+This assumes annual coupons, an effective annual interest rate and a whole year maturity.
 
-Where:
+#### Bonds with multiple coupon payments per year
 
-- $C$ is the annual coupon payment.
-- $R$ is the redemption factor.
-- $P$ is the face value.
-- $r$ is the annual interest rate.
-- $T$ is the maturity of the bond.
+If a bond pays $m$ equally spaced coupons per year, each coupon payment is:
 
-General bond valuation using discount factors
+$$C=\frac{Pc}{m}$$
 
-The previous formula assumes that same interest rate applies to every payment. But, interest rates can differ depending on when payment is received and so discount factors are used to value each payment separately: 
+For a bond maturing in $T$ years, with effective annual interest rate $r$ and $mT$ coupon payments:
 
-$$PV=\sum_{i=1}^{n}C_iD(T_i)+RPD(T_n)$$
+$$PV=\sum_{i=1}^{mT}\frac{C}{(1+r)^{i/m}}+\frac{RP}{(1+r)^T}$$
 
-Where:
-- $C_i$ represents each coupon payment.
-- $D(T_i)$ is the discount factor for the time when that coupon is received.
-- $RP$ is the redemption payment.
-- $D(T_n)$ is the discount factor at maturity.
+The payment times are expressed in years rather than simply counting the number of coupon periods.
+
+#### General bond valuation using discount factors
+
+When interest rates differ across maturities, each payment must be discounted using the discount factor associated with its payment date.
+
+$$PV=\sum_{i=1}^{n}C_iD(t_i)+RPD(T)$$
+
+where $C_i$ is the coupon paid at time $t_i$ and $T$ is the bond's maturity.
+
+This allows us to value bonds without assuming that the same interest rate applies to every payment.
 
 ### 4.3 The no-arbitrage principle and fair pricing
 
-Arbitrage means taking advantage of differences in financial prices to make a profit without taking on financial risk.
+#### Arbitrage and the no-arbitrage principle
 
-For example, imagine that two financial investments produce exactly the same future payments. But, one costs £90 and the other costs £100. An investor could buy the cheaper investment for £90 and sell the more expensive one for £100. Since both investments produce the same future payments, their future cash flows cancel each other out. The investor makes an immediate profit of £10 without taking on future cash-flow risk, assuming there are no transaction costs or other restrictions. 
+An arbitrage opportunity arises when an investor can construct a portfolio requiring no initial net investment, with no possibility of financial loss and a possibility of positive profit.
+
+Let $P(0)$ represent the initial portfolio value and $P(T)$ its value at a future time.
 
 An investment represents an arbitrage opportunity when the following conditions are met:
 - The initial investment must be zero, $$P(0)=0$$
@@ -104,166 +108,167 @@ An investment represents an arbitrage opportunity when the following conditions 
 
 These conditions mean that an investor can make a profit without needing an initial net investment or risking a financial loss. 
 
-The no-arbitrage principle
+The no-arbitrage principle assumes that such opportunities do not exist in a frictionless financial market, where assets can be bought and sold without transaction costs or restrictions.
 
-The principle states that financial markets should not allow investors to make risk-free profits from differences in the prices of equivalent investments. If an opportunity for arbitrage appears, investors will try to take advantage of it. For example, investors may buy the cheaper investment and sell the more expensive one. This buying and selling activity will tend to reduce the price difference until the arbitrage opportunity disappears.
+#### The law of one price
 
-This principle is based on the assumption of a frictionless financial market, an idealised market where there are no transaction costs, taxes or relevant restrictions on borrowing, lending and trading.
+Under the no-arbitrage principle, two investments generating identical future cash flows must have the same price today.
 
-The law of one price 
+$$P_A=P_B$$
 
-The law of one price follows from the no-arbitrage principle. It states that two financial investments producing exactly the same future cash flows should have the same price today.
+If their prices differed, an investor could buy the cheaper investment and sell the more expensive one. The future payments would cancel, leaving a risk-free profit. This principle allows bonds to be valued by constructing portfolios that replicate their future cash flows.
 
-Mathematically, $$P_A=P_B$$
+#### Replicating portfolios
 
-If the two investments had different prices, investors could buy the cheaper one and sell the more expensive one to make a risk-free profit. Under the no-arbitrage principle, their prices must be equal.
+A replicating portfolio is a collection of financial instruments that produces the same future cash flows as another instrument.
 
-Replicating portfolios
+Consider a bond that pays £50 after one year and £1,050 after two years. Its cash flows can be replicated by purchasing 50 one-year unit zero-coupon bonds and 1,050 two-year unit zero-coupon bonds.
 
-A replicating portfolio is a collection of financial investments that produces exactly the same future payments as another financial instrument.
+Under the law of one price:
 
-For example, consider a bond that pays, £50 after one year and £1,050 after two years. We could create a replicating portfolio by purchasing 50  zero-coupon bonds that each pay £1 after one year and 1,050 zero-coupon bonds that each pay £1 after two years. The payments from this portfolio would be identical to those of the original bond.
+$$P_0=50V_1+1050V_2$$
 
-Since both investments produce the same future cash flows, they must have the same price under the no-arbitrage principle. This means that the fair price of a bond can be calculated by adding together the present values of all its future payments.
+Since the price of a unit zero-coupon bond equals its discount factor:
 
-It also means that the price of a zero-coupon bond is equal to its discount factor, this relationship can be used to calculate the fair value of various financial instruments:
+$$P_0=50D(1)+1050D(2)$$
 
-$$V_T=D(T)$$
+The no-arbitrage price of a bond equals the present value of its future cash flows.
 
 ### 4.4 Bond yield
 
-What is bond yield?
+#### Yield to maturity
 
-The bond yield, also known as the yield to maturity, is the annual interest rate that makes the present value of a bond's future payments equal to its current purchase price. It measures the return an investor would earn if they purchased the bond and held it until maturity, assuming all contractual payments are made and coupon payments can be reinvested at the same yield. Bond yield is closely related to the internal rate of return (IRR) covered in Topic 2.
+The bond yield, also known as the yield to maturity, is the effective annual interest rate that equates the current purchase price of a bond to the present value of its future payments. It is equivalent to the internal rate of return of the bond's cash-flow stream.
 
-The bond yield is calculated using:
+The bond yield satisfies:
 
 $$P_0=\sum_{i=1}^{n}\frac{C_i}{(1+r)^{t_i}}+\frac{RP}{(1+r)^T}$$
 
-Where:
-- $P_0$ is the current purchase price.
+where $P_0$ is the purchase price and $r$ is the unknown effective annual yield.
 
-- $C_i$ is each coupon payment.
+Unlike a standard present value calculation, the price is known and we solve for the interest rate that makes the equation balance.
 
-- $t_i$ is the time when each coupon is received.
+The yield can be compared with the investor's required rate of return. For conventional bond cash flows, the bond offers positive net present value if its yield exceeds the required return, zero net present value if the rates are equal, and negative net present value if its yield is below the required return.
 
-- $RP$ is the redemption payment.
+#### Relationship between bond yield and coupon rate
 
-- $T$ is the maturity of the bond.
+For a bond that pays annual coupons and is redeemed at par, the relationship between its coupon rate and yield depends on its market price relative to its face value.
 
-- $r$ is the unknown bond yield.
+| Market price | Bond classification | Relationship |
+|---|---|---|
+| Above face value | Premium | Yield below coupon rate |
+| Equal to face value | Par | Yield equals coupon rate |
+| Below face value | Discount | Yield above coupon rate |
 
-The difference from a normal present value calculation is that the bond's purchase price is already known. We are trying to find the interest rate that makes the equation balance.
+When the redemption value differs from the face value or coupon payments occur more frequently than annually, the relationship must be adjusted for these assumptions.
 
-Relationship between bond yield and coupon rate
+For a fixed set of positive future cash flows, bond prices and yields have an inverse relationship. As the yield increases, the present value of future payments decreases.
 
-The relationship between the coupon rate and bond yield depends on whether the bond is trading above, below or at its face value.
-
-- If bond price above face value, the bond is trading at a premium. Its yield is lower than its coupon rate because the investor pays more than the amount they will receive when the bond matures.
-
-- If bond price equal to face value, the bond is trading at par. Its yield equals its coupon rate.
-
-- If bond price below face value, the bond is trading at a discount. Its yield is higher than its coupon rate because the investor receives the difference between the purchase price and the redemption value in addition to the coupon payments.
+CHART - EXCEL
 
 ### 4.5 Term structure of interest rates and spot rates
 
-The term structure of interest rates
+#### Term structure of interest rates
 
-So far, we have assumed that the same interest rate applies regardless of how long money is invested. In reality, interest rates can differ depending on the length of the investment. For example, the interest rate for investing money over one year may be different from the rate for investing over five years.
+Interest rates can differ depending on the maturity of an investment. The term structure of interest rates describes the relationship between interest rates and the length of time until maturity.
 
-The term structure of interest rates describes the relationship between interest rates and the length of time until an investment matures. It helps investors understand how interest rates change across different investment periods.
+#### Spot rates
 
-Spot rates
+A spot rate is the effective annual interest rate associated with an investment beginning today and ending at a specified future date. Different spot rates can therefore be used to discount payments occurring at different maturities.
 
-A spot rate is the interest rate that applies to an investment made today and held until a specific future date. It is represented by $s_T$, where $T$ represents the number of years until maturity. Spot rates are useful because they allow us to discount payments using interest rates that reflect their individual maturity dates.
+#### Calculating spot rates
 
-Calculating spot rates from simple interest rates
+Let $r_T$ be the annualised simple interest rate for an investment lasting $T$ years.
 
-Suppose $r_T$ represents the annualised simple interest rate for an investment lasting $T$ years. Under simple interest, £1 grows to $$1+r_TT$$.
+Equating the accumulation factors under simple and compound interest gives:
 
-Under annual compound interest, £1 grows to $$(1+s_T)^T$$.
+$$(1+s_T)^T=1+r_TT$$
 
-Both represent the same total return over the same period, we can set them equal, $$(1+s_T)^T=1+r_TT$$:
-
-$$1+s_T=(1+r_TT)^{1/T}$$
+Rearranging:
 
 $$s_T=(1+r_TT)^{1/T}-1$$
 
-This formula allows us to convert an annualised simple interest rate into an equivalent effective annual spot rate.
+This converts an annualised simple interest rate into an equivalent effective annual spot rate.
 
-Spot rates and discount factors
+#### Spot rates and discount factors
 
-Spot rates can also be used to calculate discount factors. The discount factor for a payment received after $T$ years is:
+The discount factor for a payment received after $T$ years is:
 
-$$D(T)=\frac{1}{(1+s_T)^T}$$
+$$D(T)=\frac{1}{1+r_TT}=\frac{1}{(1+s_T)^T}$$
 
-A discount factor tells us how much £1 received in the future is worth today. Since a zero-coupon bond pays £1 at maturity, its current price is equal to the corresponding discount factor:
+Since the no-arbitrage price of a unit zero-coupon bond equals its discount factor:
 
-$$V_T=\frac{1}{(1+s_T)^T}$$
+$$V_T=D(T)$$
 
-We can rearrange this formula to calculate the spot rate:
+Therefore, the spot rate can be calculated from the unit zero-coupon bond price:
 
 $$s_T=V_T^{-1/T}-1$$
 
-### spot rate curve?
-
 ### 4.6 Forward rates
 
-A forward rate is an interest rate agreed today for an investment that will begin at a future date.
+#### Forward rates and forward rate agreements
 
-The main difference between a spot rate and a forward rate is when the investment begins. A spot rate applies to an investment starting today, whereas a forward rate applies to an investment starting at a specified point in the future.
+A forward rate is an interest rate implied by current market prices for an investment beginning at a future date.
 
-For example, $s_3$ is the spot rate for investing today and receiving the payment after three years, $f_{1,3}$ is the annual forward rate for investing from the end of year 1 until the end of year 3.
+Unlike a spot rate, which applies to an investment beginning today, a forward rate applies to an investment beginning in the future.
 
-Forward rate agreements
+A forward rate agreement allows parties to agree on a rate today for borrowing or lending over a future period.
 
-A forward rate agreement is a financial contract that allows two parties to agree on an interest rate today for borrowing or lending money during a future period. This is useful for businesses and investors who want to reduce uncertainty about future interest rates. For example, a company that expects to borrow money next year may be concerned that interest rates will increase before then. By agreeing on a forward rate today, the company can reduce its exposure to future changes in interest rates.
+#### Deriving the forward rate
 
-Deriving the forward rate formula
+Consider two investment strategies:
 
-The forward rate formula can be derived by comparing two different investment strategies.
+- Invest £1 today until year $n_2$, using the spot rate $s_{n_2}$.
+- Invest £1 today until year $n_1$, then reinvest until year $n_2$ using the forward rate $f_{n_1,n_2}$.
 
-Suppose an investor has two choices:
-
-Strategy A - Invest for the entire period
-
-The investor places £1 into an investment today and keeps it invested until year $n_2$.
-
-The accumulated value is $$(1+s_{n_2})^{n_2}$$.
-
-Strategy B - Invest in two stages
-
-The investor first invests from today until year $n_1$.
-
-They then reinvest the accumulated amount until year $n_2$, using the forward rate agreed today. The accumulated value is $$(1+s_{n_1})^{n_1}(1+f_{n_1,n_2})^{n_2-n_1}$$.
-
-Under the no-arbitrage principle, both strategies must produce the same final amount:
+Under the no-arbitrage principle, both strategies must produce the same accumulated value:
 
 $$(1+s_{n_2})^{n_2}=(1+s_{n_1})^{n_1}(1+f_{n_1,n_2})^{n_2-n_1}$$
 
-$$(1+f_{n_1,n_2})^{n_2-n_1}=\frac{(1+s_{n_2})^{n_2}}{(1+s_{n_1})^{n_1}}$$
+Rearranging:
 
 $$f_{n_1,n_2}=(\frac{(1+s_{n_2})^{n_2}}{(1+s_{n_1})^{n_1}})^{\frac{1}{n_2-n_1}}-1$$
 
-This formula allows us to calculate the forward rate using two spot rates.
+#### Forward rates using zero-coupon bond prices
 
-Forward rates using zero-coupon bond prices
-
-Forward rates can also be calculated directly using the prices of unit zero-coupon bonds. Since zero-coupon bond prices are equal to discount factors, we can use:
+Using the relationship between spot rates and the prices of unit zero-coupon bonds:
 
 $$f_{n_1,n_2}=(\frac{V_{n_1}}{V_{n_2}})^{\frac{1}{n_2-n_1}}-1$$
 
-Relationship between consecutive forward rates
+#### Relationship between spot rates and forward rates
 
-Forward rates can also be combined across different investment periods.
+A forward rate beginning at time zero is equivalent to the corresponding spot rate:
 
-For example, investing from year $a$ to year $b$ and then from year $b$ to year $c$ must produce the same accumulated return as investing directly from year $a$ to year $c$:
+$$f_{0,T}=s_T$$
+
+This is because both rates apply to an investment beginning today and ending at time $T$.
+
+#### Relationship between consecutive forward rates
+
+Investing from year $a$ to year $b$, and then from year $b$ to year $c$, must produce the same accumulated return as investing directly from year $a$ to year $c$.
 
 $$(1+f_{a,b})^{b-a}(1+f_{b,c})^{c-b}=(1+f_{a,c})^{c-a}$$
 
-This relationship follows from the no-arbitrage principle. It ensures that different investment strategies produce equivalent returns over the same overall period. An important point is that forward rates are not guaranteed predictions of future interest rates. Instead, they are the rates implied by current market prices under the no-arbitrage principle.
+Forward rates are determined by current spot rates under the no-arbitrage principle. They are not guaranteed predictions of future market interest rates.
 
 ## My example
+
+Valuing a four-year coupon bond using the term structure of interest rates
+
+An investor is considering purchasing a four-year corporate bond with a face value of £1,000. The bond pays annual coupons at a rate of 5% and is redeemable at par.
+
+The following prices are available for unit zero-coupon bonds:
+
+| Maturity (years) | Unit zero-coupon bond price |
+|---:|---:|
+| 1 | £0.96 |
+| 2 | £0.91 |
+| 3 | £0.86 |
+| 4 | £0.81 |
+
+Assume all contractual payments are made with certainty and the market is frictionless.
+
+(a) Calculate the annual
 
 ## Solved exercises
 

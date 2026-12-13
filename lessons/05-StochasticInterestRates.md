@@ -358,13 +358,13 @@ Suppose you deposit £100 in a bank account for 10 years. You model the annual i
 
 (a) Why do we assume that interest rates are i.i.d.? Is this realistic?
 
-Assume now that $R_i$ is the continuously compounded rate (so that your cash grows by a factor of $\exp(R_i)$ from year $i-1$ to year $i$), with $R_i\sim\mathcal{N}(0.057,0.0008)$. Equivalently, the one-year growth factor $\exp(R_i)\sim\operatorname{LogNormal}(0.057,0.0008)$.
+Assume now that $R_i$ is the continuously compounded rate (so that your cash grows by a factor of $\exp(R_i)$ from year $i-1$ to year $i$), with $R_i\sim\mathcal{N}(0.057,0.0008)$. Equivalently, the one-year growth factor $\exp(R_i)\sim\mathrm{LogNormal}(0.057,0.0008)$
 
 (b) Calculate the mean of the accumulated value after 10 years. Indicate if and where you need to use the fact that the $R_i$ are independent.
 
 (c) Find the probability that the accumulated value will be greater than 110% of its mean.
 
-Assume now instead that $R_i$ is the annually compounded (effective) rate (so that your cash grows by a factor of $1+R_i$ from year $i-1$ to year $i$), with $1+R_i\sim\LogNormal(0.057,0.0008)$.
+Assume now instead that $R_i$ is the annually compounded (effective) rate (so that your cash grows by a factor of $1+R_i$ from year $i-1$ to year $i$), with $1+R_i\sim\mathrm{LogNormal}(0.057,0.0008)$.
 
 (d) Calculate the mean of the accumulated value after 10 years. Indicate if and where you need to use the fact that the $R_i$ are independent.
 
@@ -470,6 +470,23 @@ $$\mathbb{P}(A_{10}>1.1\mathbb{E}(A_{10}))\approx13.34\%$$
 
 ## Spreadsheet
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[05-StochasticInterestRates.xlsx](../spreadsheets/05-StochasticInterestRates.xlsx)
 
+- What it does: Compares fixed and independently varying interest rate models, simulates 200 investment outcomes and applies the log-normal distribution to calculate savings target probabilities, expected accumulated values and quartiles.
+
+- Which cells to change: Adjust cells C5:C8 in the Investment Model to change the initial investment, possible interest rates and associated probability. In the Lognormal Model, change C7:C9 to adjust the mean annual log-growth, its standard deviation and the savings target.
+
+- What to look at: Compare the expected accumulated values and standard deviations under both models.
+Examine the distribution of simulated outcomes and use the log-normal model to assess the probability of achieving different savings targets and the range of potential investment outcomes.
+
+The expected accumulation chart compares how the expected investment value evolves over time under fixed and independently varying stochastic interest rates.
+
+![Expected Accumulation Under Stochastic Interest Rates](../images/05-ExpectedAccumulation.png)
+
+The simulated results update whenever the workbook recalculates, while the corresponding theoretical results remain unchanged unless the model assumptions are altered.
+
+![Distribution of Simulated Investment Outcomes](../images/05-SimulatedOutcomes.png)
+
+The log-normal model provides another way of examining investment uncertainty by calculating the probability of achieving different savings targets.
+
+![Savings Target Probabilities and Quartiles](../images/05-LognormalQuartiles.png)
